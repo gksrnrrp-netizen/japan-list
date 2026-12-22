@@ -150,6 +150,8 @@ a{color:inherit}
 .tag{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:6px;line-height:1.5;letter-spacing:.1px}
 .tag.taxfree{background:var(--ok-bg);color:var(--ok)}
 .tag.coupon-ex{background:var(--warn-bg);color:var(--warn)}
+.tag.ban{background:#FDE8E8;color:#B42318;border:1px solid #F5B5B5}
+.card.is-banned{border-color:#F5B5B5;background:#FFFBFB}
 .tag.mine{background:#FFF6DA;color:#8A6A00}
 .del-custom{margin-left:auto;border:0;background:transparent;color:#9FB1C1;font-size:10.5px;font-weight:800;padding:2px 2px;text-decoration:underline;text-underline-offset:2px}
 .card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:8px;margin-top:1px;border-top:1px dashed #E3EFF7}
@@ -663,12 +665,12 @@ const ITEMS=[
   /* ── 🐧 돈키·드럭 / 의약품·파스 (12) ── */
   {id:'d-otaizan',tab:'donki',cat:'med',name:'오타이산 가루',jp:'太田胃散',emoji:'🌿',price:900,desc:'위가 더부룩하거나 속이 답답할 때. 가루형과 알약형이 있어요.'},
   {id:'d-cabagin',tab:'donki',cat:'med',name:'카베진 코와 알파',jp:'キャベジンコーワα',emoji:'💊',price:1100,desc:'양배추 유래 성분의 위장약. 100정·300정 등 용량이 다양해요.'},
-  {id:'d-eve',tab:'donki',cat:'med',name:'이브 퀵 두통약',jp:'イブクイック頭痛薬',emoji:'💊',price:1100,desc:'빠르게 풀리는 두통약. 개인 사용량만, 성분을 확인하세요.'},
-  {id:'d-pabron',tab:'donki',cat:'med',name:'파브론 골드 A',jp:'パブロンゴールドA',emoji:'🤧',price:1400,desc:'일본 감기약 스테디. 성분에 따라 한국 반입이 제한될 수 있어요.'},
+  {id:'d-eve',tab:'donki',cat:'med',name:'이브 퀵 두통약',jp:'イブクイック頭痛薬',emoji:'💊',price:1100,ban:true,desc:'한국 반입금지(알릴이소프로필아세틸우레아 함유). 세관 유치·폐기 대상이라 귀국 시 가져오지 마세요.'},
+  {id:'d-pabron',tab:'donki',cat:'med',name:'파브론 골드 A',jp:'パブロンゴールドA',emoji:'🤧',price:1400,ban:true,desc:'한국 반입금지(디히드로코데인 등 함유). 성분 기준 세관 단속 대상이라 귀국 시 가져오지 마세요.'},
   {id:'d-rohto',tab:'donki',cat:'med',name:'로토 리세',jp:'ロートリセ',emoji:'👁️',price:500,desc:'일본 국민 안약. 렌즈 착용용(コンタクト)은 따로 있어요.'},
   {id:'d-vrohto',tab:'donki',cat:'med',name:'V로토 프리미엄',jp:'Vロートプレミアム',emoji:'👁️',price:1500,desc:'강한 청량감으로 유명한 안약. 처음엔 자극이 세게 느껴질 수 있어요.'},
   {id:'d-roihi',tab:'donki',cat:'med',name:'로이히츠보코 동전파스',jp:'ロイヒつぼ膏',emoji:'🩹',price:550,desc:'둥근 파스 156매입. 많이 걸은 날 어깨·다리에 붙이기 좋아요.'},
-  {id:'d-salompas',tab:'donki',cat:'med',name:'살론파스 Ae',jp:'サロンパスAe',emoji:'🩹',price:1400,desc:'사각형 밀착 파스. 대용량 구성이 가성비 좋아요.'},
+  {id:'d-salompas',tab:'donki',cat:'med',name:'샤론파스 Ae',jp:'サロンパスAe',emoji:'🩹',price:1400,desc:'사각형 밀착 파스. 대용량 구성이 가성비 좋아요.'},
   {id:'d-muhi',tab:'donki',cat:'med',name:'무히 알파 EX',jp:'ムヒアルファEX',emoji:'🦟',price:800,desc:'모기 물림·가려움 연고. 여름 여행 필수템이에요.'},
   {id:'d-ryukaku',tab:'donki',cat:'med',name:'류카쿠산 다이렉트',jp:'龍角散ダイレクト',emoji:'🍬',price:700,desc:'물 없이 먹는 목 분말. 목이 칼칼할 때 좋아요.'},
   {id:'d-nodonuru',tab:'donki',cat:'med',name:'노도누루 스프레이',jp:'のどぬ～るスプレー',emoji:'🗣️',price:900,desc:'목 안쪽에 직접 뿌리는 스프레이. 목 건조감에 좋아요.'},
@@ -931,7 +933,8 @@ function cardHTML(it){
   const badges=[storeBadge,'<span class="badge cat-badge">'+esc(catLabel)+'</span>'];
   if(it.custom) badges.push('<span class="badge custom">내가 추가</span>');
   const tags=[];
-  if(!isConv) tags.push('<span class="tag taxfree">면세 대상</span>');
+  if(it.ban) tags.push('<span class="tag ban">⚠️ 한국 반입금지</span>');
+  else if(!isConv) tags.push('<span class="tag taxfree">면세 대상</span>');
   if(it.couponEx) tags.push('<span class="tag coupon-ex">쿠폰 제외</span>');
   if(it.custom) tags.push('<button type="button" class="del-custom" data-act="del">이 항목 삭제</button>');
   const thumb=it.img
@@ -953,7 +956,7 @@ function cardHTML(it){
     '<button type="button" class="copy-btn" data-act="copy" aria-label="'+esc(it.name)+' '+copyLabel+'" title="'+copyLabel+'">복사</button>'+
   '</div>';
   const photoLink='<a class="photo-link" href="'+esc(photoURL(it))+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(it.name)+' 사진 검색 (새 창)" title="구글 이미지 검색으로 상품 사진 보기">🔍 사진</a>';
-  return '<article class="card'+(checked?' checked':'')+'" data-id="'+esc(it.id)+'">'+
+  return '<article class="card'+(checked?' checked':'')+(it.ban?' is-banned':'')+'" data-id="'+esc(it.id)+'">'+
     '<div class="card-top">'+
       '<div class="thumb">'+thumb+'</div>'+
       '<div class="card-badges">'+badges.join('')+'</div>'+
