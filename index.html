@@ -1,0 +1,1425 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MIRO TRAVEL · 일본 쇼핑 체크리스트 (편의점 스테디·돈키호테·면세 계산기)</title>
+<meta name="description" content="일본 편의점 스테디 44종과 돈키호테·드럭스토어 스테디 44종, 장바구니와 2026년 11월 리펀드 방식 면세 계산기까지 한 페이지에. MIRO TRAVEL 일본 쇼핑 체크리스트.">
+<meta name="theme-color" content="#2EA8E6">
+<meta property="og:title" content="MIRO TRAVEL · 일본 쇼핑 체크리스트">
+<meta property="og:description" content="편의점 스테디 · 돈키호테·드럭스토어 · 면세 계산기">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232EA8E6'/%3E%3Cpath d='M16 46V18h7l9 13 9-13h7v28h-7V29l-9 12-9-12v17z' fill='%23fff'/%3E%3Ccircle cx='50' cy='14' r='5' fill='%23F5D97E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!--
+  MIRO TRAVEL · 일본 쇼핑 체크리스트 (단일 HTML 파일)
+  - GitHub Pages에 이 파일 하나만 올리면 그대로 동작합니다. 빌드 과정 없음.
+  - 사진 추가: 아래 ITEMS 데이터의 상품에 img: 'photos/xxx.jpg' 한 줄만 넣으면
+    이모지 썸네일 대신 그 사진이 카드에 표시됩니다. (예시는 JS 안 주석 참고)
+  - 가격은 모두 세전(税抜) 참고가, 엔(¥) 기준. 2026년 12월 확인.
+-->
+<style>
+:root{
+  --sky:#2EA8E6; --sky-deep:#1686C4; --sky-ink:#0E6FA3;
+  --sky-soft:#E6F5FE; --sky-line:#C8E7F9; --sky-pale:#F4FAFE;
+  --gold:#D4AF37; --gold-deep:#B8941F; --gold-soft:#F5D97E; --gold-pale:#FCF5DE;
+  --ink:#1E2B36; --muted:#607183; --faint:#8A9AAB;
+  --line:#E3EFF7; --bg:#F5FAFE; --card:#fff;
+  --lawson:#0068B7; --seven:#00845A; --seven-orange:#F58220; --familymart:#00A057;
+  --donki:#1F2A7A; --donki-y:#FFD400;
+  --ok:#127A45; --ok-bg:#E4F7EC; --warn:#A85616; --warn-bg:#FFF1E4;
+  --radius:18px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:
+    radial-gradient(1100px 420px at 50% -140px, #DDF3FF 0%, rgba(221,243,255,0) 72%),
+    radial-gradient(700px 300px at 100% 0%, #FFF7DF 0%, rgba(255,247,223,0) 70%),
+    var(--bg);
+  font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Noto Sans KR','Noto Sans CJK KR','Malgun Gothic',sans-serif;
+  font-size:15px; line-height:1.5; letter-spacing:-.1px;
+  -webkit-font-smoothing:antialiased;
+}
+button,input,select,textarea{font-family:inherit}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid rgba(46,168,230,.45);outline-offset:2px}
+
+/* ── 헤더 ─────────────────────────────── */
+.hero{max-width:1040px;margin:0 auto;padding:16px 16px 6px}
+.hero-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:9px}
+.brand-mark{width:34px;height:34px;border-radius:11px;background:linear-gradient(135deg,#2EA8E6,#7FD3F7);border:2px solid var(--gold-soft);color:#fff;font-weight:900;font-size:18px;display:grid;place-items:center;box-shadow:0 4px 10px rgba(46,168,230,.25)}
+.brand-name{font-size:12px;letter-spacing:2.4px;font-weight:800;color:var(--sky-deep);line-height:1.2}
+.brand-sub{font-size:10.5px;color:var(--faint);letter-spacing:.2px}
+.hero-tag{font-size:11px;font-weight:800;color:#7B6000;background:var(--gold-pale);border:1px solid #EFDFA4;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.hero h1{font-size:clamp(23px,5vw,34px);line-height:1.22;margin:10px 0 3px;letter-spacing:-.8px;font-weight:900}
+.hero h1 em{font-style:normal;color:var(--sky-deep)}
+.hero-desc{margin:0;color:var(--muted);font-size:13px;font-weight:600}
+.hero-desc .sep{color:var(--gold);margin:0 3px}
+
+.rate-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;background:#fff;border:1px solid var(--sky-line);border-radius:14px;padding:8px 10px 8px 12px;margin-top:11px;box-shadow:0 3px 12px rgba(46,168,230,.09)}
+.rate-dot{width:8px;height:8px;border-radius:50%;background:#37C47F;box-shadow:0 0 0 3px rgba(55,196,127,.18);flex:0 0 auto}
+.rate-label{font-size:11px;color:var(--muted);font-weight:700}
+.rate-val{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+.rate-val b{color:var(--sky-deep)}
+.rate-meta{font-size:10.5px;color:var(--faint);font-weight:600;margin-left:auto}
+.rate-btn{border:1px solid var(--sky-line);background:var(--sky-soft);color:var(--sky-deep);font-weight:800;font-size:11.5px;padding:5px 10px;border-radius:999px}
+.rate-edit{display:flex;align-items:center;gap:6px;flex-wrap:wrap;width:100%;margin-top:2px}
+.rate-edit input{width:110px;border:1.5px solid var(--sky-line);border-radius:10px;padding:7px 9px;font-size:14px;font-weight:800;background:var(--sky-pale)}
+.rate-edit span{font-size:12px;color:var(--muted);font-weight:700}
+.rate-edit .mini-btn{border:1px solid var(--sky-line);background:#fff;color:#456175;font-size:11.5px;font-weight:800;padding:6px 10px;border-radius:9px}
+.rate-edit .mini-btn.primary{background:var(--sky);border-color:var(--sky);color:#fff}
+
+.stats{display:flex;gap:6px;flex-wrap:nowrap;overflow-x:auto;margin-top:9px;padding-bottom:1px;scrollbar-width:none}
+.stats::-webkit-scrollbar{display:none}
+.stat{flex:0 0 auto;white-space:nowrap;font-size:10px;font-weight:700;color:#456175;background:#fff;border:1px solid var(--line);border-radius:999px;padding:4px 8px;display:flex;align-items:center;gap:4px}
+@media (min-width:640px){ .stat{font-size:11px;padding:4px 10px;gap:5px} }
+.stat b{color:var(--sky-deep);font-weight:900}
+.stat.gold{color:#7B6000;background:#FFFBEF;border-color:#EFDFA4}
+
+/* ── 탭 ─────────────────────────────── */
+.tabs-wrap{position:sticky;top:0;z-index:40;background:rgba(245,250,254,.9);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid rgba(200,231,249,.65);padding:8px 16px}
+.tabs{max-width:660px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:5px;background:#E5F3FC;border:1px solid var(--sky-line);padding:4px;border-radius:16px}
+.tab{border:0;background:transparent;padding:10px 4px;border-radius:12px;font-weight:800;font-size:13px;color:#4F6B80;line-height:1.25;transition:background .15s,color .15s}
+.tab.on{background:#fff;color:var(--sky-deep);box-shadow:0 3px 10px rgba(46,168,230,.2)}
+@media (max-width:480px){ .tab{font-size:11.5px;padding:9px 2px;letter-spacing:-.3px} }
+
+/* ── 본문 ─────────────────────────────── */
+.wrap{max-width:1040px;margin:0 auto;padding:12px 16px 24px}
+.filters{background:#fff;border:1px solid var(--line);border-radius:20px;padding:12px;margin-bottom:13px;box-shadow:0 4px 16px rgba(31,45,58,.045)}
+.chip-row{display:flex;gap:6px;overflow-x:auto;padding:1px 0 7px;scrollbar-width:none}
+.chip-row::-webkit-scrollbar{display:none}
+.chip-row[hidden]{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--sky-line);background:#fff;color:#456175;font-size:12px;font-weight:800;padding:6px 10px;border-radius:999px;display:inline-flex;align-items:center;gap:5px;transition:all .15s}
+.chip .n{font-size:10.5px;color:var(--faint);font-weight:800}
+.chip.on{background:var(--sky);border-color:var(--sky);color:#fff;box-shadow:0 3px 9px rgba(46,168,230,.28)}
+.chip.on .n{color:#E2F4FF}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.dot.lawson{background:var(--lawson)} .dot.seven{background:var(--seven)} .dot.familymart{background:var(--familymart)}
+.dot.common{background:#8FA9BC} .dot.custom{background:var(--gold)}
+.chip.on .dot{box-shadow:0 0 0 1.5px rgba(255,255,255,.7)}
+.tool-row{display:flex;gap:7px;margin-top:2px;flex-wrap:wrap}
+.search{flex:1 1 100%;display:flex;align-items:center;gap:6px;background:var(--sky-pale);border:1.5px solid var(--sky-line);border-radius:12px;padding:0 10px;min-width:0}
+.search:focus-within{border-color:var(--sky);box-shadow:0 0 0 3px rgba(46,168,230,.13)}
+.search .ico{font-size:13px;opacity:.7}
+.search input{flex:1;min-width:0;border:0;background:transparent;padding:10px 0;font-size:13.5px;outline:none;color:var(--ink)}
+.search input::placeholder{color:#9FB0C0}
+.sort-sel{flex:1 1 110px;border:1.5px solid var(--sky-line);background:#fff;border-radius:12px;padding:0 8px;font-size:12.5px;font-weight:800;color:#456175;min-height:42px}
+.add-item-btn{flex:1 1 110px;border:0;background:linear-gradient(135deg,#EFD36B,#D4AF37);color:#4A3A00;font-weight:900;border-radius:12px;padding:0 13px;font-size:12.5px;min-height:42px;box-shadow:0 3px 10px rgba(212,175,55,.32);white-space:nowrap}
+@media (min-width:640px){ .search{flex:1 1 220px} .sort-sel,.add-item-btn{flex:0 0 auto} }
+.result-line{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:9px;font-size:11.5px;color:var(--muted);font-weight:600}
+.result-line b{color:var(--sky-deep);font-weight:900;font-size:12.5px}
+
+/* ── 카드 그리드 ─────────────────────────────── */
+.grid{display:grid;grid-template-columns:1fr;gap:11px}
+.grid[hidden]{display:none}
+@media (min-width:640px){ .grid{grid-template-columns:repeat(2,1fr)} }
+@media (min-width:1000px){ .grid{grid-template-columns:repeat(3,1fr)} }
+.card{position:relative;background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:12px 12px 11px;display:flex;flex-direction:column;gap:6px;box-shadow:0 4px 14px rgba(31,45,58,.045);transition:transform .15s ease,box-shadow .15s ease,border-color .15s}
+.card:hover{transform:translateY(-2px);box-shadow:0 9px 22px rgba(46,168,230,.13)}
+.card.checked{border-color:#E6C65A;background:linear-gradient(180deg,#FFFDF3 0%,#fff 55%);box-shadow:inset 0 0 0 1.5px #EBD27A,0 4px 14px rgba(212,175,55,.14)}
+.card-top{display:flex;align-items:flex-start;gap:8px}
+.thumb{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;font-size:24px;background:linear-gradient(145deg,#E9F6FF,#FDF8E6);border:1px solid #DCEFFB;flex:0 0 auto;overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;border-radius:13px}
+.card-badges{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0;padding-top:1px}
+.badge{font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;letter-spacing:.2px;white-space:nowrap;line-height:1.3}
+.badge.lawson{background:#E6F2FC;color:var(--lawson);border:1px solid #BBDDF6}
+.badge.seven{background:linear-gradient(90deg,#E7F7EF 55%,#FFF1DF);color:#006B46;border:1px solid #BFE6D2}
+.badge.familymart{background:linear-gradient(90deg,#E7F7EF 50%,#E7F2FC 50%);color:#00734A;border:1px solid #BFE6D2}
+.badge.common{background:#EEF4F9;color:#516C82;border:1px solid #DCE8F1}
+.badge.donki{background:var(--donki);color:#FFDF4D}
+.badge.custom{background:#FFF6DA;color:#8A6A00;border:1px solid #F0D983}
+.badge.cat-badge{background:#F3F9FD;color:#6B8193;border:1px solid #E1EFF8;font-weight:800}
+.check{margin-left:auto;width:31px;height:31px;border-radius:50%;border:1.5px solid #C9DFEE;background:#fff;color:transparent;font-size:14px;font-weight:900;flex:0 0 auto;display:grid;place-items:center;line-height:1;padding:0;transition:all .15s}
+.check:hover{border-color:var(--gold)}
+.check.on{background:linear-gradient(135deg,#EBCB60,#D4AF37);border-color:#D4AF37;color:#fff;box-shadow:0 3px 8px rgba(212,175,55,.38)}
+.card h3{margin:2px 0 0;font-size:15.5px;line-height:1.3;letter-spacing:-.3px;font-weight:900}
+.card .jp{margin:0;font-size:11px;color:#7C8FA0;font-weight:700;line-height:1.35;word-break:keep-all}
+.jp-row{display:flex;align-items:flex-start;gap:6px;margin:0}
+.jp-row .jp{flex:1 1 auto;min-width:0;overflow-wrap:anywhere}
+.jp-row .jp-none{color:#A2B2C1;font-weight:700}
+.copy-btn{flex:0 0 auto;border:1px solid var(--sky-line);background:var(--sky-pale);color:var(--sky-deep);font-size:10px;font-weight:900;padding:3px 7px;border-radius:7px;line-height:1.4;white-space:nowrap;transition:background .15s,border-color .15s,color .15s}
+.copy-btn:hover{background:var(--sky-soft);border-color:var(--sky)}
+.copy-btn.copied{background:var(--ok-bg);border-color:#B7E5CB;color:var(--ok)}
+.card .desc{margin:0;font-size:12.5px;line-height:1.5;color:#4C6072;flex:1;word-break:keep-all}
+.tags{display:flex;gap:4px;flex-wrap:wrap;align-items:center;min-height:0}
+.tag{font-size:9.5px;font-weight:900;padding:2px 6px;border-radius:6px;line-height:1.5;letter-spacing:.1px}
+.tag.taxfree{background:var(--ok-bg);color:var(--ok)}
+.tag.coupon-ex{background:var(--warn-bg);color:var(--warn)}
+.tag.mine{background:#FFF6DA;color:#8A6A00}
+.del-custom{margin-left:auto;border:0;background:transparent;color:#9FB1C1;font-size:10.5px;font-weight:800;padding:2px 2px;text-decoration:underline;text-underline-offset:2px}
+.card-foot{display:flex;align-items:flex-end;justify-content:space-between;gap:6px;flex-wrap:wrap;padding-top:8px;margin-top:1px;border-top:1px dashed #E3EFF7}
+.foot-actions{display:flex;align-items:center;gap:6px;margin-left:auto;flex-wrap:nowrap}
+.photo-link{display:inline-flex;align-items:center;gap:3px;border:1px solid var(--sky-line);background:#fff;color:var(--sky-deep);font-weight:800;font-size:11px;padding:8px 8px;border-radius:11px;white-space:nowrap;text-decoration:none;line-height:1;transition:background .15s,border-color .15s}
+.photo-link:hover{background:var(--sky-soft);border-color:var(--sky)}
+.price{display:flex;flex-direction:column;line-height:1.25;min-width:0}
+.price .yen{font-size:15px;font-weight:900;color:var(--ink);letter-spacing:-.2px}
+.price .krw{font-size:11px;color:var(--faint);font-weight:700}
+.add-btn{border:1px solid var(--sky);background:var(--sky-soft);color:var(--sky-deep);font-weight:900;font-size:12px;padding:8px 11px;border-radius:11px;white-space:nowrap;transition:all .15s}
+.add-btn:hover{background:var(--sky);color:#fff}
+.stepper{display:flex;align-items:center;border:1px solid var(--sky-line);border-radius:11px;overflow:hidden;background:#fff;flex:0 0 auto}
+.stepper button{width:31px;height:34px;border:0;background:#F1F9FE;color:var(--sky-deep);font-size:16px;font-weight:900;padding:0;line-height:1}
+.stepper button:active{background:#DDF1FC}
+.stepper span{min-width:26px;text-align:center;font-size:13px;font-weight:900}
+.empty{grid-column:1/-1;text-align:center;padding:38px 16px;color:var(--muted);background:#fff;border:1px dashed var(--sky-line);border-radius:18px;font-size:13px;line-height:1.7}
+.empty b{color:var(--sky-deep)}
+
+/* ── 계산기 ─────────────────────────────── */
+.panel[hidden]{display:none}
+.calc-layout{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+@media (min-width:880px){ .calc-layout{grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);align-items:start} }
+.calc-card{min-width:0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;box-shadow:0 4px 16px rgba(31,45,58,.05)}
+.calc-card h2{margin:0 0 3px;font-size:18px;letter-spacing:-.4px;word-break:keep-all}
+.calc-card .mini{margin:0 0 13px;font-size:12px;color:var(--muted);line-height:1.55}
+.field{margin-bottom:12px}
+.field .label{display:block;font-size:11.5px;font-weight:900;color:#4C6072;margin-bottom:6px;letter-spacing:.1px}
+.amount-row{display:flex;align-items:center;gap:6px;background:var(--sky-pale);border:1.5px solid var(--sky-line);border-radius:13px;padding:0 9px 0 11px}
+.amount-row:focus-within{border-color:var(--sky);box-shadow:0 0 0 3px rgba(46,168,230,.14)}
+.yen-sign{font-weight:900;color:var(--sky-deep);font-size:16px}
+.amount-row input{flex:1;min-width:0;border:0;background:transparent;font-size:20px;font-weight:900;padding:9px 0;outline:none;color:var(--ink);letter-spacing:-.3px}
+.ghost-btn{border:1px solid var(--sky-line);background:#fff;color:var(--sky-deep);font-size:11px;font-weight:800;padding:6px 8px;border-radius:9px;white-space:nowrap}
+.quick-row{display:flex;gap:5px;flex-wrap:wrap;margin-top:6px}
+.quick{border:1px solid var(--sky-line);background:#fff;color:#456175;font-size:11px;font-weight:800;padding:4px 9px;border-radius:999px}
+.seg{display:flex;background:#EDF7FD;border:1px solid var(--sky-line);border-radius:12px;padding:3px;gap:3px}
+.seg button{flex:1;min-width:0;border:0;background:transparent;padding:8px 4px;border-radius:9px;font-size:12px;font-weight:900;color:#4F6B80;white-space:nowrap}
+.seg button.on{background:#fff;color:var(--sky-deep);box-shadow:0 2px 6px rgba(46,168,230,.2)}
+.toggle{display:flex;gap:9px;align-items:flex-start;background:#F9FCFE;border:1px solid var(--line);border-radius:13px;padding:10px 11px;font-size:12.5px;font-weight:800;line-height:1.45;cursor:pointer}
+.toggle input{width:18px;height:18px;accent-color:var(--sky);margin-top:1px;flex:0 0 auto}
+.toggle small{display:block;font-weight:600;color:var(--muted);font-size:10.5px;line-height:1.45;margin-top:1px}
+.calc-result{min-width:0;background:linear-gradient(160deg,#EEF9FF 0%,#FFFCF1 100%);border:1.5px solid #D6ECFA;border-radius:20px;padding:16px;box-shadow:0 4px 16px rgba(46,168,230,.08)}
+@media (min-width:880px){ .calc-result{position:sticky;top:72px} }
+.res-label{font-size:11.5px;font-weight:900;color:#3A7FA8;letter-spacing:.4px}
+.res-main{font-size:32px;font-weight:900;letter-spacing:-1px;line-height:1.18;margin-top:2px;color:var(--ink)}
+.res-main .res-krw{font-size:13.5px;font-weight:800;color:#7E6A1E;letter-spacing:-.2px;margin-left:5px}
+.res-verdict{display:inline-flex;gap:4px;align-items:center;margin-top:8px;font-size:11px;font-weight:900;padding:5px 10px;border-radius:999px}
+.res-verdict.ok{background:var(--ok-bg);color:var(--ok);border:1px solid #B7E5CB}
+.res-verdict.no{background:var(--warn-bg);color:var(--warn);border:1px solid #F2D5B5}
+.bar{height:6px;background:#E1EFF8;border-radius:999px;overflow:hidden;margin-top:7px}
+.bar i{display:block;height:100%;border-radius:999px;background:linear-gradient(90deg,#2EA8E6,#7ED3F7)}
+.res-rows{margin-top:11px;background:#fff;border-radius:13px;border:1px solid #E3EFF7;overflow:hidden}
+.res-row{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:8px 12px;font-size:12.5px;border-bottom:1px solid #EFF6FB;color:#405466;font-weight:700}
+.res-row>span{min-width:0}
+.res-row:last-child{border-bottom:0}
+.res-row b{font-weight:900;color:var(--ink);white-space:nowrap}
+.res-row .sub{font-size:10.5px;color:var(--faint);font-weight:600;margin-left:3px}
+.res-row.good b{color:var(--ok)}
+.res-row.disc b{color:var(--warn)}
+.res-row .sub.small{font-weight:700;color:var(--faint)}
+.res-note{font-size:10.5px;color:#7A8B9B;line-height:1.6;margin:9px 2px 0}
+.budget-card{margin-top:12px}
+.budget-out{margin-top:6px;font-size:14px;font-weight:800;color:#405466;line-height:1.5}
+.budget-out b{color:var(--sky-deep);font-size:17px;font-weight:900}
+.budget-out .sub{display:block;font-size:11px;color:var(--faint);font-weight:600}
+.info-card{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px;margin-top:12px;box-shadow:0 4px 16px rgba(31,45,58,.04)}
+.info-card h2{margin:0 0 2px;font-size:17.5px;letter-spacing:-.3px;word-break:keep-all}
+.info-card .step,.info-card .change,.info-card .coupon-box,.info-card .src{word-break:keep-all}
+.info-card .upd{font-size:11px;font-weight:800;color:#7B6000;background:var(--gold-pale);border:1px solid #EFDFA4;border-radius:999px;padding:3px 9px;display:inline-block;margin-bottom:9px}
+.steps{counter-reset:step;display:grid;gap:9px;margin:10px 0 4px}
+.step{display:flex;gap:9px;font-size:12.5px;line-height:1.58;color:#405466;font-weight:600}
+.step .num{flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--sky);color:#fff;font-size:11.5px;font-weight:900;display:grid;place-items:center;margin-top:1px}
+.step b{color:var(--ink);font-weight:900}
+.subhead{font-size:13px;font-weight:900;margin:14px 0 6px;color:var(--ink)}
+.changes{display:grid;gap:6px;grid-template-columns:1fr}
+@media (min-width:720px){ .changes{grid-template-columns:1fr 1fr} }
+.change{background:#F7FBFE;border:1px solid #E6F1F9;border-radius:11px;padding:8px 10px;font-size:11.5px;line-height:1.5;color:#405466;font-weight:600}
+.change b{display:block;font-size:11.5px;color:var(--sky-deep);font-weight:900;margin-bottom:1px}
+.coupon-box{background:#FFFBEF;border:1px solid #F0DFA8;border-radius:13px;padding:10px 12px;font-size:11.5px;line-height:1.62;color:#59491B;font-weight:600;margin-top:10px}
+.coupon-box b{color:#7B6000}
+.coupon-box table{width:100%;border-collapse:collapse;margin:6px 0 4px;font-size:11.5px}
+.coupon-box th,.coupon-box td{border-bottom:1px solid #EFE2B9;padding:5px 4px;text-align:left}
+.coupon-box th{color:#8A6A00;font-weight:900}
+.src{font-size:10.5px;color:var(--faint);line-height:1.6;margin:10px 2px 0}
+
+/* ── 하단 장바구니 바 ─────────────────────────────── */
+.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:60;padding:9px 12px calc(9px + env(safe-area-inset-bottom));pointer-events:none}
+.cartbar-inner{pointer-events:auto;max-width:1040px;margin:0 auto;background:linear-gradient(135deg,#1E97D9,#49BAEF);color:#fff;border-radius:18px;padding:9px 10px 9px 15px;display:flex;align-items:center;gap:9px;box-shadow:0 10px 26px rgba(32,153,220,.36);border:1px solid rgba(255,255,255,.4)}
+.cb-left{display:flex;flex-direction:column;line-height:1.22;min-width:0}
+.cb-count{font-size:10.5px;font-weight:700;opacity:.92}
+.cb-total{font-size:16px;font-weight:900;letter-spacing:-.2px;white-space:nowrap}
+.cb-total small{font-weight:700;font-size:11px;opacity:.95;margin-left:3px}
+.cb-right{margin-left:auto;display:flex;align-items:center;gap:7px}
+.cb-tax{font-size:10px;font-weight:900;background:rgba(255,255,255,.2);padding:4px 8px;border-radius:999px;white-space:nowrap}
+.cb-tax.ok{background:#FFE277;color:#4F3C00}
+.cb-tax-mini{display:none;font-weight:800}
+.cb-tax-mini.ok{color:#FFF0A8}
+.cb-open{border:0;background:#fff;color:var(--sky-ink);font-weight:900;font-size:12px;padding:9px 13px;border-radius:12px;white-space:nowrap}
+@media (max-width:520px){ .cb-open{padding:9px 10px} .cb-total{font-size:14px} .cb-tax{display:none} .cb-tax-mini{display:inline} }
+
+/* ── 시트·모달 ─────────────────────────────── */
+.overlay{position:fixed;inset:0;z-index:80;background:rgba(15,38,56,.44);backdrop-filter:blur(2px);display:flex;align-items:flex-end;justify-content:center}
+.overlay[hidden]{display:none}
+.overlay.center{align-items:center;padding:14px}
+.sheet{width:100%;max-width:560px;max-height:86vh;overflow:auto;background:#fff;border-radius:22px 22px 0 0;padding:15px 15px calc(15px + env(safe-area-inset-bottom));box-shadow:0 -10px 40px rgba(15,38,56,.22);animation:pop .2s ease}
+.modal{width:100%;max-width:470px;max-height:88vh;overflow:auto;background:#fff;border-radius:20px;padding:17px;box-shadow:0 20px 60px rgba(15,38,56,.3);animation:pop .2s ease}
+@keyframes pop{from{transform:translateY(18px);opacity:.6}to{transform:none;opacity:1}}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.sheet-head h2{margin:0;font-size:17.5px;letter-spacing:-.3px}
+.icon-btn{width:33px;height:33px;border-radius:50%;border:1px solid var(--sky-line);background:var(--sky-pale);font-size:15px;color:#456175;display:grid;place-items:center;flex:0 0 auto;padding:0}
+.cart-row{display:flex;gap:8px;align-items:center;padding:9px 0;border-bottom:1px solid #EDF5FA}
+.cart-emoji{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#EAF6FF,#FDF8E8);display:grid;place-items:center;font-size:19px;flex:0 0 auto}
+.cart-name{flex:1;min-width:0}
+.cart-name b{display:block;font-size:13px;line-height:1.3;font-weight:900}
+.cart-name small{display:block;font-size:10.5px;color:#8496A7;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cart-row .stepper button{width:27px;height:30px;font-size:14px}
+.cart-row .stepper span{min-width:22px;font-size:12px}
+.cart-line{font-size:12.5px;font-weight:900;white-space:nowrap;min-width:56px;text-align:right}
+.cart-x{border:0;background:transparent;color:#9FB1C1;font-size:14px;padding:4px;line-height:1}
+.sheet-total{margin-top:11px;background:var(--sky-pale);border:1px solid var(--sky-line);border-radius:14px;padding:10px 12px;display:grid;gap:4px}
+.sheet-total .trow{display:flex;justify-content:space-between;align-items:baseline;font-size:12.5px;font-weight:700;color:#456175}
+.sheet-total .trow strong{font-size:16px;font-weight:900;color:var(--ink)}
+.sheet-total .trow strong small{font-size:11px;color:#7E6A1E;font-weight:800;margin-left:4px}
+.tax-note{font-size:10.5px;color:var(--muted);line-height:1.5;font-weight:600;margin-top:2px}
+.tax-pill{display:inline-block;font-size:10.5px;font-weight:900;padding:3px 8px;border-radius:999px;margin-top:3px}
+.tax-pill.ok{background:var(--ok-bg);color:var(--ok)}
+.tax-pill.no{background:var(--warn-bg);color:var(--warn)}
+.sheet-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:11px}
+.sheet-actions .btn-gold{flex:1 1 140px}
+.sheet-actions .btn-soft,.sheet-actions .btn-ghost{flex:1 1 90px}
+.btn-gold{border:0;background:linear-gradient(135deg,#EFD36B,#D4AF37);color:#4A3A00;font-weight:900;font-size:12.5px;padding:11px 12px;border-radius:12px;box-shadow:0 3px 10px rgba(212,175,55,.3)}
+.btn-soft{border:0;background:var(--sky-soft);color:var(--sky-deep);font-weight:900;font-size:12.5px;padding:11px 12px;border-radius:12px}
+.btn-ghost{border:1px solid var(--sky-line);background:#fff;color:#456175;font-weight:800;font-size:12.5px;padding:11px 12px;border-radius:12px}
+.btn-primary{border:0;background:linear-gradient(135deg,#2EA8E6,#1E90CE);color:#fff;font-weight:900;font-size:13.5px;padding:12px;border-radius:12px}
+
+.form-row{margin-bottom:10px}
+.form-row label{display:block;font-size:11.5px;font-weight:900;color:#4C6072;margin-bottom:4px}
+.form-row input,.form-row select,.form-row textarea{width:100%;border:1.5px solid var(--sky-line);border-radius:11px;padding:9px 10px;font-size:13.5px;background:#F8FCFF;color:var(--ink);outline:none}
+.form-row input:focus,.form-row select:focus,.form-row textarea:focus{border-color:var(--sky);box-shadow:0 0 0 3px rgba(46,168,230,.13)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.form-err{font-size:11.5px;color:#C0392B;font-weight:800;margin:2px 0 6px;min-height:1em}
+.form-actions{display:flex;gap:7px;margin-top:4px}
+.form-actions .btn-primary{flex:1}
+.modal-tip{font-size:11px;color:var(--muted);line-height:1.55;margin:0 0 11px}
+
+.toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,10px);background:rgba(22,40,56,.93);color:#fff;font-size:12px;font-weight:800;padding:9px 15px;border-radius:999px;z-index:95;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;white-space:nowrap;max-width:92vw;overflow:hidden;text-overflow:ellipsis}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ── 푸터 ─────────────────────────────── */
+footer{margin-top:22px;background:linear-gradient(180deg,#E8F6FF 0%,#FDFBF2 100%);border-top:1px solid #DCEEF9;padding:24px 16px 118px}
+.foot-inner{max-width:1040px;margin:0 auto;text-align:center}
+.foot-brand{font-weight:900;letter-spacing:3.5px;color:var(--sky-deep);font-size:15px}
+.foot-tag{font-size:11px;color:var(--faint);font-weight:600;margin:3px 0 0;letter-spacing:.5px}
+.foot-links{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:13px 0 12px}
+.foot-links a{text-decoration:none;font-size:12px;font-weight:800;color:#205E85;background:#fff;border:1px solid var(--sky-line);border-radius:999px;padding:8px 13px;transition:all .15s}
+.foot-links a:hover{border-color:var(--sky);box-shadow:0 3px 10px rgba(46,168,230,.15)}
+.foot-links a.gold{background:#FFFBEF;border-color:#EDD98E;color:#7B6000}
+.foot-note{font-size:11px;color:#7B8D9E;line-height:1.65;margin:5px auto;max-width:660px;font-weight:600}
+@media (prefers-reduced-motion:reduce){ *{animation:none!important;transition:none!important;scroll-behavior:auto!important} }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-top">
+    <div class="brand">
+      <span class="brand-mark" aria-hidden="true">M</span>
+      <div>
+        <div class="brand-name">MIRO TRAVEL</div>
+        <div class="brand-sub">여행의 설렘을 기록하다</div>
+      </div>
+    </div>
+    <span class="hero-tag">2026.12 최신 면세 기준</span>
+  </div>
+  <h1>일본 <em>쇼핑 체크리스트</em></h1>
+  <p class="hero-desc">편의점 스테디<span class="sep">·</span>돈키호테·드럭스토어<span class="sep">·</span>면세 계산기</p>
+
+  <div class="rate-bar" aria-label="엔화 환율">
+    <span class="rate-dot" aria-hidden="true"></span>
+    <span class="rate-label">오늘의 엔화</span>
+    <span class="rate-val" id="rateText">1¥ = <b>₩8.30</b></span>
+    <span class="rate-meta" id="rateMeta">불러오는 중…</span>
+    <button type="button" class="rate-btn" id="rateEditBtn">환율 수정</button>
+    <div class="rate-edit" id="rateEdit" hidden>
+      <span>1¥ =</span>
+      <input type="number" id="rateInput" step="0.01" min="0.01" inputmode="decimal" aria-label="엔화 환율 직접 입력">
+      <span>원</span>
+      <button type="button" class="mini-btn primary" id="rateSave">저장</button>
+      <button type="button" class="mini-btn" id="rateAuto">자동 환율로 되돌리기</button>
+    </div>
+  </div>
+
+  <div class="stats">
+    <span class="stat">🏪 편의점 스테디 <b id="statConv">44</b>종</span>
+    <span class="stat">🐧 돈키·드럭 <b id="statDonki">44</b>종</span>
+    <span class="stat gold">🧾 2026.11.1~ 리펀드 방식</span>
+  </div>
+</header>
+
+<div class="tabs-wrap">
+  <div class="tabs" role="tablist" aria-label="쇼핑 리스트 탭">
+    <button type="button" class="tab on" id="tabConv" role="tab" aria-selected="true" data-tab="conbini">🏪 편의점 스테디</button>
+    <button type="button" class="tab" id="tabDonki" role="tab" aria-selected="false" data-tab="donki">🐧 돈키·드럭스토어</button>
+    <button type="button" class="tab" id="tabCalc" role="tab" aria-selected="false" data-tab="calc">🧮 면세·예산 계산기</button>
+  </div>
+</div>
+
+<main class="wrap">
+  <!-- ── 리스트 탭 (편의점 / 돈키 공용) ─────────────── -->
+  <section id="listPanel" aria-live="polite">
+    <div class="filters">
+      <div class="chip-row" id="storeChips" role="group" aria-label="매장 필터"></div>
+      <div class="chip-row" id="catChips" role="group" aria-label="유형·카테고리 필터"></div>
+      <div class="tool-row">
+        <label class="search">
+          <span class="ico" aria-hidden="true">🔎</span>
+          <input type="search" id="searchInput" placeholder="상품명·일본어·특징 검색" autocomplete="off" aria-label="상품 검색">
+        </label>
+        <select class="sort-sel" id="sortSelect" aria-label="정렬">
+          <option value="name">가나다순</option>
+          <option value="price">가격 낮은순</option>
+          <option value="store" id="sortStoreOpt">매장순</option>
+        </select>
+        <button type="button" class="add-item-btn" id="openAddBtn">＋ 직접 추가</button>
+      </div>
+      <div class="result-line">
+        <span><b id="resultCount">0</b>개 상품</span>
+        <span id="modeHint">참고가는 세전 기준</span>
+      </div>
+    </div>
+    <div class="grid" id="convGrid"></div>
+    <div class="grid" id="donkiGrid" hidden></div>
+  </section>
+
+  <!-- ── 계산기 탭 ─────────────── -->
+  <section id="calcPanel" class="panel" hidden>
+    <div class="calc-layout">
+      <div class="calc-card">
+        <h2>🧮 면세·예산 계산기</h2>
+        <p class="mini">금액을 넣으면 세전/세후 전환, 면세(환급) 대상 여부, 예상 환급액, 돈키호테 쿠폰 할인까지 한 번에 계산해요.</p>
+
+        <div class="field">
+          <label for="calcAmount">금액 (엔)</label>
+          <div class="amount-row">
+            <span class="yen-sign">¥</span>
+            <input type="number" id="calcAmount" inputmode="numeric" min="0" step="10" placeholder="11000" value="11000">
+            <button type="button" class="ghost-btn" id="calcFillCart">장바구니 합계 불러오기</button>
+          </div>
+          <div class="quick-row" aria-label="빠른 금액">
+            <button type="button" class="quick" data-quick="5500">¥5,500 (면세 기준)</button>
+            <button type="button" class="quick" data-quick="11000">¥11,000 (쿠폰 5%)</button>
+            <button type="button" class="quick" data-quick="33000">¥33,000 (쿠폰 7%)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">입력한 금액은</span>
+          <div class="seg" id="calcBasis" role="group" aria-label="금액 기준">
+            <button type="button" data-v="inc" class="on">세후(税込)</button>
+            <button type="button" data-v="ex">세전(税抜)</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <span class="label">세율</span>
+          <div class="seg" id="calcTaxRate" role="group" aria-label="소비세율">
+            <button type="button" data-v="0.1" class="on">10% 일반</button>
+            <button type="button" data-v="0.08">8% 식료품(경감)</button>
+          </div>
+        </div>
+
+        <label class="toggle">
+          <input type="checkbox" id="calcCoupon">
+          <span>돈키호테 쿠폰 적용해서 계산하기
+            <small>세후 ¥11,000 이상 5%, ¥33,000 이상 7% · 면세 결제 1회에 1장 · 할인은 세전 금액에서 차감</small>
+          </span>
+        </label>
+      </div>
+
+      <div class="calc-result" id="calcResult" aria-live="polite"></div>
+    </div>
+
+    <div class="calc-card budget-card">
+      <h2>💷 예산으로 보기</h2>
+      <p class="mini">원화 예산이 엔화로 얼마인지 바로 확인해요. (위 환율 기준)</p>
+      <div class="amount-row">
+        <span class="yen-sign">₩</span>
+        <input type="number" id="budgetInput" inputmode="numeric" min="0" step="10000" value="100000" aria-label="원화 예산">
+        <span class="ghost-btn" style="border:0;background:transparent">KRW</span>
+      </div>
+      <div class="quick-row">
+        <button type="button" class="quick" data-budget="50000">₩50,000</button>
+        <button type="button" class="quick" data-budget="100000">₩100,000</button>
+        <button type="button" class="quick" data-budget="300000">₩300,000</button>
+        <button type="button" class="quick" data-budget="500000">₩500,000</button>
+      </div>
+      <div class="budget-out" id="budgetOut"></div>
+    </div>
+
+    <div class="info-card">
+      <h2>2026년 11월부터 바뀐 일본 면세</h2>
+      <span class="upd">리펀드 방식 · 2026년 12월 확인</span>
+      <div class="steps">
+        <div class="step"><span class="num">1</span><div><b>매장에서</b> 여권 원본(또는 Visit Japan Web 면세 QR)을 보여 주고 <b>세금 포함 가격</b>으로 결제해요. 같은 날 같은 매장에서 <b>세전 ¥5,000 이상</b>이면 면세 대상이에요.</div></div>
+        <div class="step"><span class="num">2</span><div><b>출국할 때</b> 구매일부터 90일 안에, 짐을 부치기 전 공항·항만의 세관 확인 키오스크에 여권을 대요. 화면이 <b>초록</b>이면 확인 끝, <b>빨강</b>이면 세관 검사대에서 물건을 보여 줘요.</div></div>
+        <div class="step"><span class="num">3</span><div><b>환급</b> 세관 확인이 끝나면 매장이 정한 방법(신용카드·계좌·앱·공항 현금 등)으로 소비세 상당액을 돌려받아요. 돈키호테(PPIH)는 환급 신청 수수료가 무료예요. 공항에서 현금으로 받으면 환급 대행사 수수료가 붙어요.</div></div>
+      </div>
+
+      <div class="subhead">2026년 10월까지와 달라진 점</div>
+      <div class="changes">
+        <div class="change"><b>매장 결제가 세후 가격으로</b>계산대에서 바로 빼 주던 즉시 면세가 끝나고, 출국 확인 뒤 환급하는 방식으로 바뀌었어요.</div>
+        <div class="change"><b>일반물품·소모품 구분 폐지</b>합쳐서 세전 ¥5,000 이상이면 대상이에요. 소모품 50만 엔 한도와 밀봉 특수 포장도 없어졌어요.</div>
+        <div class="change"><b>일본에서 먹거나 쓰면 환급 불가</b>여행 중 먹을 간식·음료는 일반 계산대로 따로 사는 게 안전해요.</div>
+        <div class="change"><b>영수증 한 건 단위로 확인</b>한 영수증 안의 물건이 하나라도 없으면 그 영수증 전체가 환급되지 않아요.</div>
+      </div>
+
+      <div class="coupon-box">
+        <b>🐧 돈키호테 외국인 쿠폰 (2026년 12월 기준)</b>
+        <table>
+          <tr><th>한 번에 면세 결제 금액(세후)</th><th>추가 할인</th></tr>
+          <tr><td>¥11,000 이상</td><td>5%</td></tr>
+          <tr><td>¥33,000 이상</td><td>7%</td></tr>
+        </table>
+        계산 전에 쿠폰 페이지의 <b>실시간 바코드 화면</b>을 보여 줘야 하고, 캡처 화면은 쓸 수 없어요. 할인은 세전 금액에서 차감돼요. 술·담배·게임기 본체·POSA 카드·단품 세전 ¥100,000 이상·애플·롤렉스·닌텐도 스위치·플레이스테이션 5 등 일부 브랜드는 제외되고, 다른 할인·majica 카드와 같이 쓸 수 없어요. 식료품(8%)이 섞이면 금액 기준이 조금 달라질 수 있어요.
+      </div>
+
+      <p class="src">출처: 일본 관광청(JNTO) 리펀드 방식 안내 · 일본 국세청·세관 Tax Exemption (Refund) Program · 돈키호테 공식 면세 안내 · LIVE JAPAN 돈키호테 쿠폰 안내 (2026년 11~12월 확인). 조건은 예고 없이 바뀔 수 있어요.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="foot-inner">
+    <div class="foot-brand">MIRO TRAVEL</div>
+    <p class="foot-tag">여행의 설렘을 기록하다</p>
+    <div class="foot-links">
+      <a href="https://blog.naver.com/wanderzipp" target="_blank" rel="noopener">MIRO TRAVEL 블로그</a>
+      <a class="gold" href="https://blog.naver.com/wanderzipp/224503351183" target="_blank" rel="noopener">12월 일본여행 카드혜택 보기</a>
+      <a href="https://www.instagram.com/miro.triplog/" target="_blank" rel="noopener">@miro.triplog 인스타</a>
+    </div>
+    <p class="foot-note">참고가·면세 기준 확인일: 2026년 12월. 가격·재고는 점포별로 달라요. 의약품은 성분과 복용법을 꼭 확인하고, 개인 사용량만 구매하세요.</p>
+    <p class="foot-note">담은 상품·체크 표시·환율은 이 브라우저에만 저장돼요. 다른 기기와는 자동으로 동기화되지 않아요.</p>
+  </div>
+</footer>
+
+<!-- ── 플로팅 장바구니 바 ─────────────── -->
+<div class="cartbar">
+  <div class="cartbar-inner">
+    <div class="cb-left">
+      <span class="cb-count"><span id="cbCount">장바구니 0개</span><span class="cb-tax-mini" id="cbTaxMini"></span></span>
+      <span class="cb-total" id="cbTotal">¥0<small id="cbWon">≈ ₩0</small></span>
+    </div>
+    <div class="cb-right">
+      <span class="cb-tax" id="cbTax">면세 기준 세전 ¥5,000</span>
+      <button type="button" class="cb-open" id="openSheetBtn">보기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 장바구니 시트 ─────────────── -->
+<div class="overlay" id="sheetOverlay" hidden>
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sheetTitle">
+    <div class="sheet-head">
+      <h2 id="sheetTitle">🧺 장바구니</h2>
+      <button type="button" class="icon-btn" id="closeSheetBtn" aria-label="닫기">✕</button>
+    </div>
+    <div id="cartList"></div>
+    <div class="sheet-total">
+      <div class="trow"><span>합계 (세전 참고가)</span><strong id="sheetYen">¥0</strong></div>
+      <div class="trow"><span>원화 환산</span><strong id="sheetWon">≈ ₩0</strong></div>
+      <div><span class="tax-pill" id="sheetTaxPill">면세 기준 세전 ¥5,000</span></div>
+      <p class="tax-note">면세는 같은 매장·같은 날의 영수증 한 건 단위로 판정돼요. 장바구니 합계는 참고용이에요.</p>
+    </div>
+    <div class="sheet-actions">
+      <button type="button" class="btn-gold" id="copyCartBtn">📋 텍스트 복사</button>
+      <button type="button" class="btn-soft" id="goCalcBtn">계산기로 보기</button>
+      <button type="button" class="btn-ghost" id="clearCartBtn">전체 비우기</button>
+    </div>
+  </div>
+</div>
+
+<!-- ── 직접 추가 모달 ─────────────── -->
+<div class="overlay center" id="addOverlay" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="addTitle">
+    <div class="sheet-head">
+      <h2 id="addTitle">＋ 직접 추가</h2>
+      <button type="button" class="icon-btn" id="closeAddBtn" aria-label="닫기">✕</button>
+    </div>
+    <p class="modal-tip">여행 중 사고 싶은 걸 미리 적어 두세요. 이 브라우저에 저장되고, 장바구니·계산기에도 바로 반영돼요.</p>
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="addTab">목록</label>
+        <select id="addTab">
+          <option value="conbini">🏪 편의점 스테디</option>
+          <option value="donki">🐧 돈키·드럭스토어</option>
+        </select>
+      </div>
+      <div class="form-row">
+        <label for="addCat">유형·카테고리</label>
+        <select id="addCat"></select>
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="addName">상품명 (한국어) *</label>
+      <input type="text" id="addName" maxlength="40" placeholder="예: 말차 크림 도라야키">
+    </div>
+    <div class="form-row">
+      <label for="addJp">일본어 이름 (매장에서 찾을 때)</label>
+      <input type="text" id="addJp" maxlength="60" placeholder="예: 抹茶クリームどら焼き">
+    </div>
+    <div class="form-grid">
+      <div class="form-row">
+        <label for="addPrice">가격 (엔, 세전 기준)</label>
+        <input type="number" id="addPrice" min="0" step="10" inputmode="numeric" placeholder="250">
+      </div>
+      <div class="form-row">
+        <label for="addEmoji">이모지 (선택)</label>
+        <input type="text" id="addEmoji" maxlength="4" placeholder="🛍️">
+      </div>
+    </div>
+    <div class="form-row">
+      <label for="addDesc">한 줄 메모 (선택)</label>
+      <input type="text" id="addDesc" maxlength="80" placeholder="맛·주의점·어디서 사는지">
+    </div>
+    <div class="form-err" id="addErr"></div>
+    <div class="form-actions">
+      <button type="button" class="btn-primary" id="saveAddBtn">내 리스트에 추가</button>
+      <button type="button" class="btn-ghost" id="cancelAddBtn">취소</button>
+    </div>
+  </div>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+'use strict';
+
+/* ═══════════════════════════════════════════════════════════
+   1. 데이터
+   - 가격은 모두 세전(税抜) 참고가(¥). 매장·지역·시기에 따라 다르며 '약 ¥'로 표시.
+   - 📷 내 사진 넣기: 상품 객체에  img: 'photos/xxx.jpg'  한 줄을 추가하면
+     이모지 대신 그 사진이 카드 썸네일로 표시됩니다. (예: {id:'l-roll', ..., img:'photos/mochiroll.jpg'})
+   - 🔍 사진: 카드마다 구글 이미지 검색 새 창 링크(매장명+일본어 원문)가 붙고,
+     일본어 원문 옆 '복사' 버튼으로 상품명을 클립보드에 바로 복사할 수 있습니다.
+   ═══════════════════════════════════════════════════════════ */
+const STORES={
+  lawson:{name:'LAWSON',cls:'lawson',order:1},
+  seven:{name:'7-ELEVEN',cls:'seven',order:2},
+  familymart:{name:'FamilyMart',cls:'familymart',order:3},
+  common:{name:'공통',cls:'common',order:4},
+  custom:{name:'직접 추가',cls:'custom',order:5}
+};
+const CONV_CATS={hot:'치킨·핫스낵',meal:'도시락·빵',dessert:'디저트',ice:'아이스',snack:'과자·음료',gift:'선물용'};
+const DONKI_CATS={med:'의약품·파스',beauty:'뷰티·스킨케어',food:'간식·식료품',life:'생활·기념품'};
+const CONV_ORDER=['lawson','seven','familymart','common','custom'];
+const DONKI_ORDER=['med','beauty','food','life'];
+
+const ITEMS=[
+  /* ── 🏪 LAWSON (10) ── */
+  {id:'l-karaage',tab:'conbini',store:'lawson',cat:'hot',name:'가라아게군 레귤러',jp:'からあげクン レギュラー',emoji:'🍗',price:267,desc:'닭가슴살 5개입. 로손의 시그니처 핫스낵, 갓 튀긴 걸 받으면 더 고소해요.'},
+  {id:'l-karaage-red',tab:'conbini',store:'lawson',cat:'hot',name:'가라아게군 레드',jp:'からあげクン レッド',emoji:'🌶️',price:267,desc:'알싸한 매콤함을 더한 레드. 기본 맛과 번갈아 사 먹기 좋아요.'},
+  {id:'l-lchiki',tab:'conbini',store:'lawson',cat:'hot',name:'L치키 레귤러',jp:'Lチキ レギュラー',emoji:'🍗',price:230,desc:'로손의 닭다리살 프라이드치킨. 세븐·패미마 치킨과 비교해 보세요.'},
+  {id:'l-roll',tab:'conbini',store:'lawson',cat:'dessert',name:'프리미엄 롤케이크',jp:'プレミアムロールケーキ',emoji:'🍰',price:198,desc:'우치카페의 얼굴. 부드러운 생크림과 촉촉한 시트의 기본 롤케이크.'},
+  {id:'l-mochiroll',tab:'conbini',store:'lawson',cat:'dessert',name:'모찌식감 롤',jp:'もち食感ロール',emoji:'🍥',price:328,desc:'찰진 시트에 생크림을 꽉 채운 6개입. 나눠 먹기 좋아요.'},
+  {id:'l-doramochi',tab:'conbini',store:'lawson',cat:'dessert',name:'도라모찌 팥&휩',jp:'どらもっち あんこ＆ホイップ',emoji:'🥞',price:198,desc:'모찌처럼 늘어나는 도라야키 속에 팥과 휘핑크림이 가득해요.'},
+  {id:'l-baschi',tab:'conbini',store:'lawson',cat:'dessert',name:'바스치',jp:'バスチー',emoji:'🧀',price:300,desc:'겉은 진한 캐러멜, 속은 촉촉한 바스크 치즈케이크. 증량판이 나오면 더 좋아요.'},
+  {id:'l-mochipuyo',tab:'conbini',store:'lawson',cat:'dessert',name:'모치푸요 생초코',jp:'もちぷよ 生チョコ',emoji:'🍫',price:117,desc:'말랑한 떡 피 안에 생초콜릿 가나슈. 1개입이라 부담 없어요.'},
+  {id:'l-egg-sand',tab:'conbini',store:'lawson',cat:'meal',name:'계란 샌드위치',jp:'たまごサンド',emoji:'🥚',price:231,desc:'폭신한 식빵에 고소한 계란 필링이 꽉 들어요. 아침용으로 좋아요.'},
+  {id:'l-sake-onigiri',tab:'conbini',store:'lawson',cat:'meal',name:'프리미엄 오니기리 구운연어',jp:'プレミアムおにぎり 焼さけハラミ',emoji:'🍙',price:275,desc:'토치로 구운 연어 배살이 들어간 로손 프리미엄 주먹밥.'},
+
+  /* ── 🏪 7-ELEVEN (9) ── */
+  {id:'s-nanachiki',tab:'conbini',store:'seven',cat:'hot',name:'나나치키',jp:'ななチキ',emoji:'🍗',price:232,desc:'두툼한 닭다리살을 바삭하게 튀긴 세븐 대표 핫스낵.'},
+  {id:'s-egg-sand',tab:'conbini',store:'seven',cat:'meal',name:'타마고산도',jp:'たまごサンド',emoji:'🥚',price:250,desc:'세븐 계란 샌드위치. 식빵이 폭신하고 계란 필링이 두툼해요.'},
+  {id:'s-tuna-onigiri',tab:'conbini',store:'seven',cat:'meal',name:'참치마요 오니기리',jp:'手巻おにぎり ツナマヨネーズ',emoji:'🍙',price:185,desc:'세븐 전용 마요로 고소하게. 실패 없는 기본 주먹밥.'},
+  {id:'s-salmon-onigiri',tab:'conbini',store:'seven',cat:'meal',name:'구운연어 오니기리',jp:'手巻おにぎり 炭火焼銀しゃけ',emoji:'🍙',price:198,desc:'숯불에 구운 연어의 짭조름한 맛. 지역에 따라 紅しゃけ도 있어요.'},
+  {id:'s-nori-bento',tab:'conbini',store:'seven',cat:'meal',name:'7프리미엄 노리벤토',jp:'7プレミアム のり弁当',emoji:'🍱',price:430,desc:'김·어묵·반찬이 담긴 기본 도시락. 세븐 도시락의 스테디.'},
+  {id:'s-kin-shokupan',tab:'conbini',store:'seven',cat:'meal',name:'골드 식빵 4개입',jp:'7PG 金の食パン 4枚入',emoji:'🍞',price:318,desc:'우유와 생크림을 넣어 촉촉한 식빵. 토스트로 구워 먹으면 향이 좋아요.'},
+  {id:'s-double-shoe',tab:'conbini',store:'seven',cat:'dessert',name:'커스터드&휘핑 더블슈',jp:'カスタードとホイップのダブルシュー',emoji:'🍮',price:198,desc:'커스터드와 휘핑크림이 함께 들어간 슈크림.'},
+  {id:'s-dorayaki',tab:'conbini',store:'seven',cat:'dessert',name:'후와 생도라야키',jp:'ふわっと生どら焼 つぶあん＆ホイップ',emoji:'🥞',price:198,desc:'폭신한 도라야키에 팥과 생크림 휘핑을 채웠어요.'},
+  {id:'s-matcha-smoothie',tab:'conbini',store:'seven',cat:'ice',name:'세븐카페 우지 말차 스무디',jp:'セブンカフェ 宇治抹茶スムージー',emoji:'🍵',price:399,desc:'우지 말차로 만든 진한 프로즌 스무디. 더운 날 인기예요.'},
+
+  /* ── 🏪 FamilyMart (9) ── */
+  {id:'f-famichiki',tab:'conbini',store:'familymart',cat:'hot',name:'패미치키',jp:'ファミチキ',emoji:'🍗',price:230,desc:'부드러운 닭다리살, 패밀리마트 매출 1위 핫스낵.'},
+  {id:'f-spicy',tab:'conbini',store:'familymart',cat:'hot',name:'스파이시치킨',jp:'スパイシーチキン',emoji:'🔥',price:204,desc:'패미치키보다 가볍고 매콤한 닭 튀김.'},
+  {id:'f-premium-bone',tab:'conbini',store:'familymart',cat:'hot',name:'패미마 프리미엄 치킨 (뼈 있는)',jp:'ファミマプレミアムチキン（骨付き）',emoji:'🍗',price:352,desc:'뼈 있는 닭다리 한 조각. 크고 육즙이 가득해요.'},
+  {id:'f-souffle-pudding',tab:'conbini',store:'familymart',cat:'dessert',name:'수플레 푸딩',jp:'スフレ・プリン',emoji:'🍮',price:334,desc:'폭신한 수플레 아래 탄력 있는 푸딩. 한 개로 꽉 찬 디저트.'},
+  {id:'f-koku-pudding',tab:'conbini',store:'familymart',cat:'dessert',name:'코쿠 생푸딩',jp:'こく生プリン',emoji:'🍮',price:176,desc:'진한 우유·크림 맛의 기본 푸딩. 데일리 가격대예요.'},
+  {id:'f-melonpan',tab:'conbini',store:'familymart',cat:'meal',name:'패미마·더·멜론빵',jp:'ファミマ・ザ・メロンパン',emoji:'🍈',price:130,desc:'프랑스산 발효버터로 구운 사쿠사쿠 멜론빵.'},
+  {id:'f-tuna-onigiri',tab:'conbini',store:'familymart',cat:'meal',name:'참치마요 주먹밥',jp:'直巻 和風ツナマヨネーズ',emoji:'🍙',price:171,desc:'간이 세지 않은 참치마요 주먹밥. 패미마 기본 라인업.'},
+  {id:'f-salmon-onigiri',tab:'conbini',store:'familymart',cat:'meal',name:'연어 배살 오니기리',jp:'鮭はらみおむすび',emoji:'🍙',price:276,desc:'연어 배살이 넉넉히 들어간 조금 특별한 주먹밥.'},
+  {id:'f-egg-sand',tab:'conbini',store:'familymart',cat:'meal',name:'계란 샌드위치',jp:'たまごサンド',emoji:'🥚',price:230,desc:'마요 풍미가 조금 더 진한 패미마 계란 샌드위치.'},
+
+  /* ── 🏪 공통 (16) ── */
+  {id:'c-yukimi',tab:'conbini',store:'common',cat:'ice',name:'유키미다이후쿠',jp:'雪見だいふく',emoji:'🍡',price:185,desc:'말랑한 찹쌀 피 안에 바닐라 아이스크림 2개입.'},
+  {id:'c-garigari',tab:'conbini',store:'common',cat:'ice',name:'가리가리군 소다',jp:'ガリガリ君 ソーダ',emoji:'🧊',price:80,desc:'일본 국민 아이스바. 80엔대 가성비예요.'},
+  {id:'c-hagendazs',tab:'conbini',store:'common',cat:'ice',name:'하겐다즈 미니컵 그린티',jp:'ハーゲンダッツ ミニカップ グリーンティー',emoji:'🍨',price:344,desc:'진한 녹차맛 프리미엄 아이스. 선물용으로도 좋아요.'},
+  {id:'c-oishii-milk',tab:'conbini',store:'common',cat:'snack',name:'오이시 우유 450ml',jp:'おいしい牛乳 450ml',emoji:'🥛',price:181,desc:'일본 편의점 단골 우유. 고소하고 깔끔해요.'},
+  {id:'c-potatochip',tab:'conbini',store:'common',cat:'snack',name:'포테토칩 우스시오 60g',jp:'ポテトチップス うすしお味',emoji:'🥔',price:150,desc:'칼비의 기본 소금맛 감자칩. 어디서나 파는 스테디.'},
+  {id:'c-blackthunder',tab:'conbini',store:'common',cat:'snack',name:'블랙썬더',jp:'ブラックサンダー',emoji:'🍫',price:120,desc:'코코아 비스킷이 들어간 가성비 초코바.'},
+  {id:'c-kitkat',tab:'conbini',store:'common',cat:'snack',name:'킷캣 미니 3개입',jp:'キットカット ミニ 3個入',emoji:'🍫',price:150,desc:'일본 한정 맛도 많아요. 가볍게 나눠 먹기 좋은 초콜릿.'},
+  {id:'c-alphor',tab:'conbini',store:'common',cat:'snack',name:'알포트',jp:'アルフォート',emoji:'🍪',price:219,desc:'밀크 초콜릿에 비스킷을 얹은 부르봉 스테디.'},
+  {id:'c-jagariko',tab:'conbini',store:'common',cat:'snack',name:'자가리코 샐러드',jp:'じゃがりこ サラダ',emoji:'🥔',price:197,desc:'바삭한 감자 스틱. 물을 넣어 으깬 감자처럼 먹을 수도 있어요.'},
+  {id:'c-iyemon',tab:'conbini',store:'common',cat:'snack',name:'오이오차 600ml',jp:'お～いお茶 600ml',emoji:'🍵',price:150,desc:'편의점 대표 녹차. 식사와 잘 어울려요.'},
+  {id:'c-cupnoodle',tab:'conbini',store:'common',cat:'meal',name:'컵누들 씨푸드',jp:'カップヌードル シーフードヌードル',emoji:'🍜',price:240,desc:'해산물 향이 깔끔한 닛신의 스테디 컵라면.'},
+  {id:'c-donbei',tab:'conbini',store:'common',cat:'meal',name:'돈베이 유부 우동',jp:'どん兵衛 きつねうどん',emoji:'🍜',price:240,desc:'큼직한 유부가 들어간 일본식 컵우동.'},
+  {id:'c-oden',tab:'conbini',store:'common',cat:'hot',name:'오뎅 (각 사)',jp:'おでん',emoji:'🍢',price:100,desc:'겨울 편의점 간판 메뉴. 무·다마고·곤약 등 개당 100엔 안팎이에요.'},
+  {id:'c-gift-kitkat',tab:'conbini',store:'common',cat:'gift',name:'킷캣 오토나노 아마사 호지차',jp:'キットカット オトナの甘さ ほうじ茶',emoji:'🎁',price:280,desc:'호지차 향이 진한 일본 한정 킷캣. 지인 선물용으로 좋아요.'},
+  {id:'c-gift-ryukaku',tab:'conbini',store:'common',cat:'gift',name:'류카쿠산 노도스킷쿠리 아메',jp:'龍角散ののどすっきり飴',emoji:'🎁',price:210,desc:'목이 칼칼할 때 한 알씩. 일본에서 사 오기 좋은 목캔디.'},
+  {id:'c-gift-ochazuke',tab:'conbini',store:'common',cat:'gift',name:'오차즈케 노리 6식',jp:'永谷園 お茶漬け海苔 6食',emoji:'🎁',price:280,desc:'뜨거운 밥에 부어 먹는 간편 오차즈케. 가벼운 식료품 선물.'},
+
+  /* ── 🐧 돈키·드럭 / 의약품·파스 (12) ── */
+  {id:'d-otaizan',tab:'donki',cat:'med',name:'오타이산 가루',jp:'太田胃散',emoji:'🌿',price:900,desc:'위가 더부룩하거나 속이 답답할 때. 가루형과 알약형이 있어요.'},
+  {id:'d-cabagin',tab:'donki',cat:'med',name:'카베진 코와 알파',jp:'キャベジンコーワα',emoji:'💊',price:1100,desc:'양배추 유래 성분의 위장약. 100정·300정 등 용량이 다양해요.'},
+  {id:'d-eve',tab:'donki',cat:'med',name:'이브 퀵 두통약',jp:'イブクイック頭痛薬',emoji:'💊',price:1100,desc:'빠르게 풀리는 두통약. 개인 사용량만, 성분을 확인하세요.'},
+  {id:'d-pabron',tab:'donki',cat:'med',name:'파브론 골드 A',jp:'パブロンゴールドA',emoji:'🤧',price:1400,desc:'일본 감기약 스테디. 성분에 따라 한국 반입이 제한될 수 있어요.'},
+  {id:'d-rohto',tab:'donki',cat:'med',name:'로토 리세',jp:'ロートリセ',emoji:'👁️',price:500,desc:'일본 국민 안약. 렌즈 착용용(コンタクト)은 따로 있어요.'},
+  {id:'d-vrohto',tab:'donki',cat:'med',name:'V로토 프리미엄',jp:'Vロートプレミアム',emoji:'👁️',price:1500,desc:'강한 청량감으로 유명한 안약. 처음엔 자극이 세게 느껴질 수 있어요.'},
+  {id:'d-roihi',tab:'donki',cat:'med',name:'로이히츠보코 동전파스',jp:'ロイヒつぼ膏',emoji:'🩹',price:550,desc:'둥근 파스 156매입. 많이 걸은 날 어깨·다리에 붙이기 좋아요.'},
+  {id:'d-salompas',tab:'donki',cat:'med',name:'살론파스 Ae',jp:'サロンパスAe',emoji:'🩹',price:1400,desc:'사각형 밀착 파스. 대용량 구성이 가성비 좋아요.'},
+  {id:'d-muhi',tab:'donki',cat:'med',name:'무히 알파 EX',jp:'ムヒアルファEX',emoji:'🦟',price:800,desc:'모기 물림·가려움 연고. 여름 여행 필수템이에요.'},
+  {id:'d-ryukaku',tab:'donki',cat:'med',name:'류카쿠산 다이렉트',jp:'龍角散ダイレクト',emoji:'🍬',price:700,desc:'물 없이 먹는 목 분말. 목이 칼칼할 때 좋아요.'},
+  {id:'d-nodonuru',tab:'donki',cat:'med',name:'노도누루 스프레이',jp:'のどぬ～るスプレー',emoji:'🗣️',price:900,desc:'목 안쪽에 직접 뿌리는 스프레이. 목 건조감에 좋아요.'},
+  {id:'d-kyufutsu',tab:'donki',cat:'med',name:'휴족시간',jp:'休足時間',emoji:'🦶',price:550,desc:'종아리·발바닥에 붙이는 쿨링 시트 18매. 저녁에 붙이고 재워요.'},
+
+  /* ── 🐧 돈키·드럭 / 뷰티·스킨케어 (12) ── */
+  {id:'d-biore-uv',tab:'donki',cat:'beauty',name:'비오레 UV 아쿠아리치 워터리 에센스',jp:'ビオレUV アクアリッチ ウォータリーエッセンス',emoji:'🧴',price:800,desc:'백탁 없이 맑게 발리는 선크림. 몇 년째 재구매하는 스테디.'},
+  {id:'d-keana-rice',tab:'donki',cat:'beauty',name:'케아나 나데시코 쌀 마스크',jp:'毛穴撫子 お米のマスク',emoji:'🌾',price:770,desc:'10매입 시트마스크. 돈키호테 외국인 고객 인기 상위권이에요.'},
+  {id:'d-senka',tab:'donki',cat:'beauty',name:'센카 퍼펙트휩',jp:'専科 パーフェクトホイップ',emoji:'🫧',price:550,desc:'쫀쫀한 거품의 클렌징폼. 가성비 좋은 기본템.'},
+  {id:'d-lululun',tab:'donki',cat:'beauty',name:'루루룬 마스크팩',jp:'ルルルン',emoji:'🎭',price:1000,desc:'매일 쓰기 좋은 데일리 시트마스크. 박스형이 더 저렴해요.'},
+  {id:'d-melanocc-serum',tab:'donki',cat:'beauty',name:'멜라노CC 미용액',jp:'メラノCC 薬用しみ集中対策美容液',emoji:'💛',price:1150,desc:'비타민C 유도체가 든 국민 미용액.'},
+  {id:'d-melanocc-wash',tab:'donki',cat:'beauty',name:'멜라노CC 효소 세안폼',jp:'メラノCC ディープクリア酵素洗顔',emoji:'🫧',price:700,desc:'효소로 묵은 각질을 정리하는 세안폼. 주 1~2회 추천해요.'},
+  {id:'d-hadalabo',tab:'donki',cat:'beauty',name:'하다라보 고쿠쥰 로션',jp:'肌ラボ 極潤 ヒアルロン液',emoji:'💧',price:820,desc:'히알루론산 보습 로션. 촉촉하고 끈적임이 적어요.'},
+  {id:'d-lippond',tab:'donki',cat:'beauty',name:'멘소래담 립퐁듀',jp:'メンソレータム リップフォンデュ',emoji:'💄',price:620,desc:'녹아드는 텍스처의 보습 립. 돈키 인기 립 제품이에요.'},
+  {id:'d-darmalaser',tab:'donki',cat:'beauty',name:'더마레이저 슈퍼 VC100 마스크',jp:'クオリティファースト ダーマレーザー スーパーVC100マスク',emoji:'🎭',price:750,desc:'레몬 1개분 비타민C를 넣은 10매입 마스크. 가성비가 좋아요.'},
+  {id:'d-fino',tab:'donki',cat:'beauty',name:'피노 프리미엄 터치 헤어마스크',jp:'フィーノ プレミアムタッチ 濃厚美容液ヘアマスク',emoji:'💇',price:1200,desc:'뻣뻣한 머릿결을 부드럽게. 돈키 화장품 상 종합 1위예요.'},
+  {id:'d-club-powder',tab:'donki',cat:'beauty',name:'클럽 슷핀 파우더',jp:'クラブ すっぴんパウダー',emoji:'✨',price:1700,desc:'자기 전·세안 후에 덧발라 뽀송하게. 24시간용 파우더.'},
+  {id:'d-anessa',tab:'donki',cat:'beauty',name:'아네사 퍼펙트UV 스킨케어 밀크',jp:'アネッサ パーフェクトUV スキンケアミルク',emoji:'☀️',price:2500,desc:'강한 자외선 차단력. 바다·야외 일정이 있을 때 좋아요.'},
+
+  /* ── 🐧 돈키·드럭 / 간식·식료품 (12) ── */
+  {id:'d-kitkat',tab:'donki',cat:'food',name:'킷캣 일본 한정 맛',jp:'キットカット',emoji:'🍫',price:300,desc:'말차·호지차·이치고 등 지역·계절 한정 맛이 많아요.'},
+  {id:'d-ichiran',tab:'donki',cat:'food',name:'이치란 라멘 (가정용)',jp:'一蘭 ラーメン',emoji:'🍜',price:500,desc:'돈키 단골 라멘 키트. 비법 소스가 들어 있어요.'},
+  {id:'d-purun',tab:'donki',cat:'food',name:'푸룬토 곤약 젤리 (파우치)',jp:'ぷるんと蒟蒻ゼリー',emoji:'🍑',price:300,desc:'복숭아·포도 맛이 섞인 파우치형. 컵형은 한국 반입이 안 돼요.'},
+  {id:'d-bake-cheese',tab:'donki',cat:'food',name:'베이크 크리미 치즈',jp:'森永 ベイク クリーミーチーズ',emoji:'🧀',price:350,desc:'한 입에 녹는 치즈 스낵. 맥주 안주로도 좋아요.'},
+  {id:'d-pocky',tab:'donki',cat:'food',name:'포키',jp:'グリコ ポッキー',emoji:'🍫',price:160,desc:'일본 국민 과자. 지역 한정 맛을 찾아보는 재미가 있어요.'},
+  {id:'d-mintia',tab:'donki',cat:'food',name:'민티아',jp:'アサヒ ミンティア',emoji:'❄️',price:100,desc:'작고 은은한 청량 캔디. 입 냄새가 신경 쓰일 때 좋아요.'},
+  {id:'d-rayu',tab:'donki',cat:'food',name:'모모야 먹는 라유',jp:'桃屋 辛そうで辛くない少し辛いラー油',emoji:'🌶️',price:350,desc:'너무 맵지 않은 고소한 라유. 밥·만두·라멘에 한 방울.'},
+  {id:'d-shiokombu',tab:'donki',cat:'food',name:'쿠라콘 시오콘부',jp:'くらこん 塩こんぶ',emoji:'🍃',price:200,desc:'밥·오니기리·오차즈케에 곁들이는 소금 다시마.'},
+  {id:'d-umaibo',tab:'donki',cat:'food',name:'우마이봉',jp:'うまい棒',emoji:'🥖',price:12,desc:'개당 12엔 안팎의 추억 과자. 박스로 사면 나눠 주기 좋아요.'},
+  {id:'d-jawacurry',tab:'donki',cat:'food',name:'하우스 자와카레 중간맛',jp:'ハウス ジャワカレー 中辛',emoji:'🍛',price:250,desc:'진한 향신료 향이 특징인 카레 루. 가볍게 선물하기 좋아요.'},
+  {id:'d-kakubin',tab:'donki',cat:'food',name:'산토리 가쿠빈 위스키',jp:'サントリー 角瓶 700ml',emoji:'🥃',price:2300,desc:'하이볼의 기본. 주류라 쿠폰 할인에서는 빠져요.',couponEx:true},
+  {id:'d-dassai',tab:'donki',cat:'food',name:'다사이 준마이 다이긴죠 45',jp:'獺祭 純米大吟醸45 720ml',emoji:'🍶',price:1800,desc:'일본주 선물 스테디. 주류라 쿠폰 할인에서는 빠져요.',couponEx:true},
+
+  /* ── 🐧 돈키·드럭 / 생활·기념품 (8) ── */
+  {id:'d-megurizumu',tab:'donki',cat:'life',name:'메구리즘 증기 온열 아이마스크',jp:'めぐりズム 蒸気でホットアイマスク',emoji:'♨️',price:1200,desc:'약 40℃ 증기가 눈가를 데워요. 14매입 선물용으로도 좋아요.'},
+  {id:'d-bath',tab:'donki',cat:'life',name:'바스크린 입욕제 (きき湯)',jp:'バスクリン きき湯',emoji:'🛁',price:600,desc:'일본식 목욕 분위기를 내는 입욕제. 가볍고 선물하기 좋아요.'},
+  {id:'d-umbrella',tab:'donki',cat:'life',name:'접이식 우산',jp:'折りたたみ傘',emoji:'☂️',price:700,desc:'갑자기 비 올 때. 1,000엔 이하 가벼운 모델이 많아요.'},
+  {id:'d-socks',tab:'donki',cat:'life',name:'양말 5족 세트',jp:'靴下 5足組',emoji:'🧦',price:1000,desc:'발목·무릎 기장별로 있어요. 기본 디자인이 많아요.'},
+  {id:'d-compression',tab:'donki',cat:'life',name:'의류 압축팩',jp:'衣類圧縮袋',emoji:'🗜️',price:500,desc:'옷·수건 부피를 줄여 캐리어 정리할 때 좋아요.'},
+  {id:'d-mask',tab:'donki',cat:'life',name:'일회용 마스크 30매',jp:'不織布マスク 30枚',emoji:'😷',price:500,desc:'일본 드럭스토어 스테디. 사이즈를 확인하고 사세요.'},
+  {id:'d-ecobag',tab:'donki',cat:'life',name:'접이식 에코백',jp:'折りたたみエコバッグ',emoji:'👜',price:500,desc:'장바구니 대용 대형백. 기념품 가방으로도 좋아요.'},
+  {id:'d-manekineko',tab:'donki',cat:'life',name:'미니 마네키네코',jp:'招き猫ミニ置物',emoji:'🐱',price:800,desc:'일본 기념품 스테디. 집들이·사업 선물로 인기예요.'}
+];
+
+/* ═══════════════════════════════════════════════════════════
+   2. 상태 저장 (localStorage)
+   ═══════════════════════════════════════════════════════════ */
+const LS_KEY='miroJapanShoppingList_v1';
+const DEFAULT_RATE=8.3;
+const RATE_API='https://open.er-api.com/v6/latest/JPY';
+const RATE_TIMEOUT=7000;
+
+function defaultState(){
+  return {tab:'conbini',convStore:'all',convCat:'all',donkiCat:'all',sort:'store',
+    checked:{},cart:{},custom:[],rate:DEFAULT_RATE,rateMode:'auto',rateDate:'',rateSource:''};
+}
+let state=defaultState();
+let rateFetchFailed=false;
+try{
+  const raw=localStorage.getItem(LS_KEY);
+  if(raw){
+    const p=JSON.parse(raw);
+    if(p && typeof p==='object'){
+      Object.keys(defaultState()).forEach(k=>{ if(p[k]!==undefined) state[k]=p[k]; });
+    }
+  }
+}catch(e){ /* 저장된 값이 깨졌으면 기본값으로 시작 */ }
+if(!state.checked||typeof state.checked!=='object') state.checked={};
+if(!state.cart||typeof state.cart!=='object') state.cart={};
+if(!Array.isArray(state.custom)) state.custom=[];
+if(!(Number(state.rate)>0)) state.rate=DEFAULT_RATE;
+
+function save(){
+  try{
+    const copy={}; Object.keys(state).forEach(k=>{ if(k!=='query') copy[k]=state[k]; });
+    localStorage.setItem(LS_KEY,JSON.stringify(copy));
+  }catch(e){ /* 사파리 프라이빗 모드 등 저장이 막힌 환경 */ }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   3. 유틸
+   ═══════════════════════════════════════════════════════════ */
+const $=id=>document.getElementById(id);
+const fmtNum=n=>Math.round(Number(n)||0).toLocaleString('ko-KR');
+const fmtYen=n=>'¥'+fmtNum(n);
+const fmtWon=n=>'₩'+fmtNum(n);
+const fmtRate=v=>Number(v).toFixed(2);
+const yenToWon=y=>Math.round((Number(y)||0)*state.rate);
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function todayStr(){const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');}
+function allItems(){return ITEMS.concat(state.custom);}
+function getItem(id){
+  if(id.indexOf('c_')===0){ const c=state.custom.find(x=>x.id===id); if(c) return c; }
+  for(let i=0;i<ITEMS.length;i++){ if(ITEMS[i].id===id) return ITEMS[i]; }
+  return state.custom.find(x=>x.id===id)||null;
+}
+function cartIds(){return Object.keys(state.cart).filter(id=>state.cart[id]>0 && getItem(id));}
+function cartCount(){return cartIds().reduce((s,id)=>s+state.cart[id],0);}
+function cartTotal(){return cartIds().reduce((s,id)=>s+getItem(id).price*state.cart[id],0);}
+
+/* 상품 사진 검색용 검색어: 편의점 3사는 매장명 + 일본어 원문, 그 외는 일본어 원문(없으면 한국어명) */
+const STORE_SEARCH={lawson:'LAWSON',seven:'セブンイレブン',familymart:'ファミリーマート'};
+function photoQuery(it){
+  const base=(it.jp&&String(it.jp).trim())?String(it.jp).trim():String(it.name||'').trim();
+  if(it.tab==='conbini' && STORE_SEARCH[it.store]) return STORE_SEARCH[it.store]+' '+base;
+  return base;
+}
+function photoURL(it){
+  return 'https://www.google.com/search?tbm=isch&q='+encodeURIComponent(photoQuery(it));
+}
+function copyName(it){ return (it.jp&&String(it.jp).trim())?String(it.jp).trim():String(it.name||'').trim(); }
+async function copyClipboard(text){
+  try{ await navigator.clipboard.writeText(text); return true; }
+  catch(e){
+    try{
+      const ta=document.createElement('textarea'); ta.value=text; ta.setAttribute('readonly','');
+      ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select(); ta.setSelectionRange(0,text.length);
+      const ok=document.execCommand('copy'); ta.remove(); return ok;
+    }catch(e2){ return false; }
+  }
+}
+
+let toastTimer=null;
+function toast(msg){
+  const el=$('toast'); el.textContent=msg; el.classList.add('on');
+  clearTimeout(toastTimer); toastTimer=setTimeout(()=>el.classList.remove('on'),1900);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   4. 환율
+   ═══════════════════════════════════════════════════════════ */
+function renderRate(){
+  $('rateText').innerHTML='1¥ = <b>₩'+fmtRate(state.rate)+'</b>';
+  const meta=$('rateMeta');
+  if(state.rateMode==='manual'){ meta.textContent='직접 입력한 환율'; return; }
+  if(state.rateSource==='live' && state.rateDate){
+    meta.textContent='자동 갱신 · '+state.rateDate.slice(5).replace('-','/')+' 기준';
+  }else if(rateFetchFailed){
+    meta.textContent='자동 조회 실패 · 기본값 '+fmtRate(DEFAULT_RATE);
+  }else if(state.rateDate){
+    meta.textContent='저장된 환율 · '+state.rateDate.slice(5).replace('-','/')+' 기준';
+  }else{
+    meta.textContent='기본값 '+fmtRate(DEFAULT_RATE);
+  }
+}
+async function maybeFetchRate(){
+  renderRate();
+  if(state.rateMode==='manual') return;
+  if(state.rateSource==='live' && state.rateDate===todayStr()) return; // 하루 1회면 충분
+  try{
+    const ctrl=('AbortController' in window)?new AbortController():null;
+    const timer=ctrl?setTimeout(()=>ctrl.abort(),RATE_TIMEOUT):null;
+    const res=await fetch(RATE_API,ctrl?{signal:ctrl.signal,cache:'no-store'}:{cache:'no-store'});
+    if(timer) clearTimeout(timer);
+    if(!res.ok) throw new Error('http '+res.status);
+    const data=await res.json();
+    const krw=data && data.rates && Number(data.rates.KRW);
+    if(!(krw>0)) throw new Error('no KRW rate');
+    rateFetchFailed=false;
+    state.rate=Math.round(krw*100)/100;
+    state.rateDate=todayStr();
+    state.rateSource='live';
+    save(); renderRate(); renderAllPrices();
+  }catch(err){
+    rateFetchFailed=true;
+    renderRate();
+  }
+}
+function toggleRateEdit(show){
+  const box=$('rateEdit');
+  const on=(show===undefined)?box.hidden:show;
+  box.hidden=!on;
+  if(on){ $('rateInput').value=fmtRate(state.rate); $('rateInput').focus(); }
+}
+function applyManualRate(){
+  const v=parseFloat($('rateInput').value);
+  if(!(v>0)){ toast('0보다 큰 숫자를 넣어 주세요'); return; }
+  state.rate=Math.round(v*100)/100;
+  state.rateMode='manual'; state.rateDate=todayStr(); state.rateSource='manual';
+  save(); renderRate(); renderAllPrices(); toggleRateEdit(false); toast('환율을 ₩'+fmtRate(state.rate)+'로 바꿨어요');
+}
+function resetAutoRate(){
+  state.rateMode='auto'; state.rateDate=''; state.rateSource=''; rateFetchFailed=false;
+  save(); toggleRateEdit(false); renderRate(); toast('자동 환율로 되돌리는 중이에요');
+  maybeFetchRate();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   5. 리스트 렌더 (칩·그리드)
+   ═══════════════════════════════════════════════════════════ */
+function currentFiltered(){
+  const isConv=state.tab==='conbini';
+  let list=allItems().filter(i=>i.tab===state.tab);
+  if(isConv){
+    if(state.convStore!=='all') list=list.filter(i=>i.store===state.convStore);
+    if(state.convCat!=='all') list=list.filter(i=>i.cat===state.convCat);
+  }else{
+    if(state.donkiCat!=='all') list=list.filter(i=>i.cat===state.donkiCat);
+  }
+  const q=(state.query||'').trim().toLowerCase();
+  if(q) list=list.filter(i=>(i.name+' '+i.jp+' '+(i.desc||'')).toLowerCase().indexOf(q)>=0);
+  const order=isConv?CONV_ORDER:DONKI_ORDER;
+  list.sort((a,b)=>{
+    if(state.sort==='price') return (a.price-b.price)||a.name.localeCompare(b.name,'ko');
+    if(state.sort==='store'){
+      const ka=isConv?order.indexOf(a.store):order.indexOf(a.cat);
+      const kb=isConv?order.indexOf(b.store):order.indexOf(b.cat);
+      return (ka-kb)||a.name.localeCompare(b.name,'ko');
+    }
+    return a.name.localeCompare(b.name,'ko');
+  });
+  return list;
+}
+
+function renderChips(){
+  const tab=state.tab;
+  const items=allItems().filter(i=>i.tab===tab);
+
+  const sc=$('storeChips');
+  if(tab==='conbini'){
+    sc.hidden=false;
+    const keys=['all','lawson','seven','familymart','common'];
+    if(items.some(i=>i.store==='custom')) keys.push('custom');
+    sc.innerHTML=keys.map(k=>{
+      const label=k==='all'?'전체':STORES[k].name;
+      const n=k==='all'?items.length:items.filter(i=>i.store===k).length;
+      const dot=k!=='all'?'<i class="dot '+k+'"></i>':'';
+      return '<button type="button" class="chip'+(state.convStore===k?' on':'')+'" data-store="'+k+'" aria-pressed="'+(state.convStore===k)+'">'+dot+label+'<span class="n">'+n+'</span></button>';
+    }).join('');
+  }else{
+    sc.hidden=true; sc.innerHTML='';
+  }
+
+  const cc=$('catChips');
+  const isConv=tab==='conbini';
+  const cats=isConv?CONV_CATS:DONKI_CATS;
+  const cur=isConv?state.convCat:state.donkiCat;
+  const attr=isConv?'data-ccat':'data-dcat';
+  const keys=['all'].concat(Object.keys(cats));
+  cc.innerHTML=keys.map(k=>{
+    const label=k==='all'?'전체':cats[k];
+    const n=k==='all'?items.length:items.filter(i=>i.cat===k).length;
+    return '<button type="button" class="chip'+(cur===k?' on':'')+'" '+attr+'="'+k+'" aria-pressed="'+(cur===k)+'">'+label+'<span class="n">'+n+'</span></button>';
+  }).join('');
+}
+
+function cardHTML(it){
+  const isConv=it.tab==='conbini';
+  const qty=state.cart[it.id]||0;
+  const checked=!!state.checked[it.id];
+  const catLabel=(isConv?CONV_CATS:DONKI_CATS)[it.cat]||it.cat;
+  let storeBadge='';
+  if(isConv){
+    const s=STORES[it.store]||STORES.common;
+    storeBadge='<span class="badge '+s.cls+'">'+esc(s.name)+'</span>';
+  }else{
+    storeBadge='<span class="badge donki">돈키·드럭</span>';
+  }
+  const badges=[storeBadge,'<span class="badge cat-badge">'+esc(catLabel)+'</span>'];
+  if(it.custom) badges.push('<span class="badge custom">내가 추가</span>');
+  const tags=[];
+  if(!isConv) tags.push('<span class="tag taxfree">면세 대상</span>');
+  if(it.couponEx) tags.push('<span class="tag coupon-ex">쿠폰 제외</span>');
+  if(it.custom) tags.push('<button type="button" class="del-custom" data-act="del">이 항목 삭제</button>');
+  const thumb=it.img
+    ? '<img src="'+esc(it.img)+'" alt="" loading="lazy">'
+    : '<span aria-hidden="true">'+esc(it.emoji||'🛍️')+'</span>';
+  let ctl;
+  if(qty>0){
+    ctl='<div class="stepper" role="group" aria-label="'+esc(it.name)+' 수량">'+
+        '<button type="button" data-act="dec" aria-label="수량 줄이기">−</button>'+
+        '<span>'+qty+'</span>'+
+        '<button type="button" data-act="inc" aria-label="수량 늘리기">＋</button></div>';
+  }else{
+    ctl='<button type="button" class="add-btn" data-act="inc" aria-label="'+esc(it.name)+' 장바구니에 담기">＋ 담기</button>';
+  }
+  const jpText=(it.jp&&String(it.jp).trim())?String(it.jp).trim():'';
+  const copyLabel=jpText?'일본어 이름 복사':'한국어 이름 복사';
+  const jpRow='<div class="jp-row">'+
+    (jpText?'<p class="jp">'+esc(jpText)+'</p>':'<p class="jp jp-none">일본어 이름 없음</p>')+
+    '<button type="button" class="copy-btn" data-act="copy" aria-label="'+esc(it.name)+' '+copyLabel+'" title="'+copyLabel+'">복사</button>'+
+  '</div>';
+  const photoLink='<a class="photo-link" href="'+esc(photoURL(it))+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(it.name)+' 사진 검색 (새 창)" title="구글 이미지 검색으로 상품 사진 보기">🔍 사진</a>';
+  return '<article class="card'+(checked?' checked':'')+'" data-id="'+esc(it.id)+'">'+
+    '<div class="card-top">'+
+      '<div class="thumb">'+thumb+'</div>'+
+      '<div class="card-badges">'+badges.join('')+'</div>'+
+      '<button type="button" class="check'+(checked?' on':'')+'" data-act="check" aria-label="'+esc(it.name)+' 구매 완료 체크" aria-pressed="'+checked+'" title="구매 완료">✓</button>'+
+    '</div>'+
+    '<h3>'+esc(it.name)+'</h3>'+
+    jpRow+
+    '<p class="desc">'+esc(it.desc||'')+'</p>'+
+    (tags.length?'<div class="tags">'+tags.join('')+'</div>':'')+
+    '<div class="card-foot">'+
+      '<div class="price"><span class="yen">약 '+fmtYen(it.price)+'</span><span class="krw">≈ '+fmtWon(yenToWon(it.price))+'</span></div>'+
+      '<div class="foot-actions">'+photoLink+ctl+'</div>'+
+    '</div>'+
+  '</article>';
+}
+
+function renderGrid(){
+  const isConv=state.tab==='conbini';
+  const grid=$(isConv?'convGrid':'donkiGrid');
+  const other=$(isConv?'donkiGrid':'convGrid');
+  grid.hidden=false; other.hidden=true;
+  const list=currentFiltered();
+  grid.innerHTML=list.length
+    ? list.map(cardHTML).join('')
+    : '<div class="empty">조건에 맞는 상품이 없어요.<br><b>검색어</b>를 바꾸거나 다른 필터를 눌러 보세요.</div>';
+  $('resultCount').textContent=list.length;
+  $('modeHint').textContent=isConv?'참고가는 세전 기준 · 매장별로 달라요':'면세 대상 · 같은 매장·같은 날 세전 ¥5,000 이상';
+  $('sortStoreOpt').textContent=isConv?'매장순':'카테고리순';
+}
+
+function refreshList(){
+  renderChips(); renderGrid(); renderCartBar(); renderStats();
+}
+function renderStats(){
+  $('statConv').textContent=allItems().filter(i=>i.tab==='conbini').length;
+  $('statDonki').textContent=allItems().filter(i=>i.tab==='donki').length;
+}
+/* 가격·환율만 바뀐 경우: 그리드 전체와 계산기 갱신 */
+function renderAllPrices(){
+  if(state.tab!=='calc') renderGrid();
+  renderCartBar(); renderSheetIfOpen(); renderCalc(); renderBudget();
+}
+
+/* ═══════════════════════════════════════════════════════════
+   6. 카드 액션 (체크·담기·수량·삭제)
+   ═══════════════════════════════════════════════════════════ */
+function onGridClick(e){
+  const btn=e.target.closest('[data-act]');
+  if(!btn) return;
+  const card=btn.closest('.card');
+  if(!card) return;
+  const id=card.dataset.id;
+  const it=getItem(id);
+  if(!it) return;
+  const act=btn.dataset.act;
+
+  if(act==='check'){
+    if(state.checked[id]){ delete state.checked[id]; toast('체크를 풀었어요'); }
+    else { state.checked[id]=true; toast('구매 완료로 표시했어요'); }
+    save(); renderGrid();
+  }else if(act==='inc'){
+    state.cart[id]=(state.cart[id]||0)+1;
+    save(); renderGrid(); renderCartBar(); renderSheetIfOpen(); renderStats();
+    if((state.cart[id]||0)===1) toast(it.name+' 담았어요');
+  }else if(act==='dec'){
+    const q=(state.cart[id]||0)-1;
+    if(q<=0) delete state.cart[id]; else state.cart[id]=q;
+    save(); renderGrid(); renderCartBar(); renderSheetIfOpen();
+  }else if(act==='copy'){
+    const text=copyName(it);
+    copyClipboard(text).then(ok=>{
+      if(ok){
+        toast('복사했어요: '+text);
+        btn.classList.add('copied'); btn.textContent='✓ 복사됨';
+        setTimeout(()=>{ if(btn.isConnected){ btn.classList.remove('copied'); btn.textContent='복사'; } },1400);
+      }else{
+        toast('복사가 막혔어요. 이름을 길게 눌러 복사해 주세요');
+      }
+    });
+  }else if(act==='del'){
+    if(!confirm('"'+it.name+'"을(를) 직접 추가 목록에서 삭제할까요?')) return;
+    state.custom=state.custom.filter(x=>x.id!==id);
+    delete state.cart[id]; delete state.checked[id];
+    save(); refreshList(); toast('삭제했어요');
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   7. 장바구니 바·시트
+   ═══════════════════════════════════════════════════════════ */
+function renderCartBar(){
+  const n=cartCount(), total=cartTotal();
+  $('cbCount').textContent='장바구니 '+n+'개';
+  $('cbTotal').innerHTML=fmtYen(total)+'<small id="cbWon">≈ '+fmtWon(yenToWon(total))+'</small>';
+  const tax=$('cbTax'), mini=$('cbTaxMini');
+  if(total>=5000){ tax.textContent='면세 기준 충족 ✓'; tax.classList.add('ok'); mini.textContent=' · 면세 충족 ✓'; mini.classList.add('ok'); }
+  else { tax.textContent=n?('면세까지 '+fmtYen(5000-total)):'면세 기준 세전 ¥5,000'; tax.classList.remove('ok'); mini.textContent=n?(' · 면세까지 '+fmtYen(5000-total)):' · 면세 기준 ¥5,000'; mini.classList.remove('ok'); }
+}
+function sheetRow(id){
+  const it=getItem(id); const q=state.cart[id]; if(!it||!q) return '';
+  return '<div class="cart-row" data-id="'+esc(id)+'">'+
+    '<div class="cart-emoji" aria-hidden="true">'+esc(it.emoji||'🛍️')+'</div>'+
+    '<div class="cart-name"><b>'+esc(it.name)+'</b><small>'+esc(it.jp||'')+' · 약 '+fmtYen(it.price)+'</small></div>'+
+    '<div class="stepper" role="group" aria-label="'+esc(it.name)+' 수량">'+
+      '<button type="button" data-cact="dec" aria-label="수량 줄이기">−</button><span>'+q+'</span><button type="button" data-cact="inc" aria-label="수량 늘리기">＋</button></div>'+
+    '<div class="cart-line">'+fmtYen(it.price*q)+'</div>'+
+    '<button type="button" class="cart-x" data-cact="rm" aria-label="'+esc(it.name)+' 빼기">✕</button>'+
+  '</div>';
+}
+function renderSheet(){
+  const ids=cartIds();
+  const list=$('cartList');
+  list.innerHTML=ids.length
+    ? ids.map(sheetRow).join('')
+    : '<div class="empty">아직 담은 상품이 없어요.<br>카드의 <b>＋ 담기</b>를 눌러 보세요.</div>';
+  const total=cartTotal();
+  $('sheetYen').textContent=fmtYen(total);
+  $('sheetWon').textContent='≈ '+fmtWon(yenToWon(total));
+  const pill=$('sheetTaxPill');
+  if(total>=5000){ pill.className='tax-pill ok'; pill.textContent='면세 기준(세전 ¥5,000) 충족 ✓'; }
+  else { pill.className='tax-pill no'; pill.textContent=ids.length?('면세 기준까지 '+fmtYen(5000-total)+' 부족'):'면세 기준(세전 ¥5,000)'; }
+  $('copyCartBtn').disabled=!ids.length;
+}
+function renderSheetIfOpen(){
+  if(!$('sheetOverlay').hidden) renderSheet();
+}
+function openSheet(){ renderSheet(); $('sheetOverlay').hidden=false; document.body.style.overflow='hidden'; }
+function closeSheet(){ $('sheetOverlay').hidden=true; document.body.style.overflow=''; }
+
+function onSheetListClick(e){
+  const btn=e.target.closest('[data-cact]'); if(!btn) return;
+  const row=btn.closest('.cart-row'); if(!row) return;
+  const id=row.dataset.id; const act=btn.dataset.cact;
+  const cur=state.cart[id]||0;
+  if(act==='inc') state.cart[id]=cur+1;
+  else if(act==='dec'){ if(cur-1<=0) delete state.cart[id]; else state.cart[id]=cur-1; }
+  else if(act==='rm') delete state.cart[id];
+  save(); renderSheet(); if(state.tab!=='calc') renderGrid(); renderCartBar(); renderStats();
+  if(state.tab==='calc'){ renderCalc(); }
+  renderBudget();
+}
+
+function cartText(){
+  const ids=cartIds();
+  if(!ids.length) return '장바구니가 비어 있어요.';
+  const lines=['🛍️ MIRO TRAVEL 일본 쇼핑 리스트'];
+  let total=0;
+  const section=(title,arr)=>{
+    if(!arr.length) return;
+    lines.push(''); lines.push(title);
+    arr.forEach(id=>{
+      const it=getItem(id); const q=state.cart[id]; total+=it.price*q;
+      lines.push('· '+it.name+' ('+(it.jp||'')+') ×'+q+' — '+fmtYen(it.price*q));
+    });
+  };
+  section('🏪 편의점 스테디',ids.filter(id=>getItem(id).tab==='conbini'));
+  section('🐧 돈키·드럭스토어',ids.filter(id=>getItem(id).tab==='donki'));
+  lines.push('');
+  lines.push('합계 '+fmtYen(total)+' (세전 참고가) ≈ '+fmtWon(yenToWon(total)));
+  lines.push(total>=5000?'면세 기준(세전 ¥5,000) 충족 ✓':'면세 기준까지 세전 '+fmtYen(5000-total)+' 남음');
+  lines.push('환율 1¥ = ₩'+fmtRate(state.rate)+' · 참고가라 매장 가격과 다를 수 있어요');
+  return lines.join('\n');
+}
+async function copyCart(){
+  const text=cartText();
+  if(!cartIds().length){ toast('담은 상품이 없어요'); return; }
+  let ok=false;
+  try{ await navigator.clipboard.writeText(text); ok=true; }
+  catch(e){
+    try{
+      const ta=document.createElement('textarea'); ta.value=text;
+      ta.style.position='fixed'; ta.style.top='0'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      ok=document.execCommand('copy'); ta.remove();
+    }catch(e2){ ok=false; }
+  }
+  toast(ok?'텍스트를 복사했어요. 카톡·메모장에 붙여넣어 보세요':'복사가 막혔어요. 목록을 길게 눌러 복사해 주세요');
+}
+
+/* ═══════════════════════════════════════════════════════════
+   8. 직접 추가
+   ═══════════════════════════════════════════════════════════ */
+function fillAddCats(){
+  const tab=$('addTab').value;
+  const cats=tab==='conbini'?CONV_CATS:DONKI_CATS;
+  $('addCat').innerHTML=Object.keys(cats).map(k=>'<option value="'+k+'">'+cats[k]+'</option>').join('');
+}
+function openAdd(){
+  $('addErr').textContent='';
+  $('addTab').value=(state.tab==='donki')?'donki':'conbini';
+  fillAddCats();
+  if(state.tab==='conbini') $('addCat').value=state.convCat==='all'?'hot':state.convCat;
+  if(state.tab==='donki') $('addCat').value=state.donkiCat==='all'?'beauty':state.donkiCat;
+  $('addOverlay').hidden=false; document.body.style.overflow='hidden';
+  setTimeout(()=>$('addName').focus(),50);
+}
+function closeAdd(){ $('addOverlay').hidden=true; document.body.style.overflow=''; }
+function saveAdd(){
+  const name=$('addName').value.trim();
+  if(!name){ $('addErr').textContent='상품명을 적어 주세요.'; $('addName').focus(); return; }
+  const priceRaw=$('addPrice').value.trim();
+  const price=Math.max(0,Math.round(Number(priceRaw)||0));
+  const tab=$('addTab').value;
+  const it={
+    id:'c_'+Date.now().toString(36)+Math.floor(Math.random()*900+100).toString(36),
+    tab:tab, store:tab==='conbini'?'custom':null, cat:$('addCat').value,
+    name:name, jp:$('addJp').value.trim(), emoji:($('addEmoji').value.trim()||'🛍️'),
+    price:price, desc:($('addDesc').value.trim()||'내가 직접 추가한 상품이에요.'), custom:true
+  };
+  state.custom.push(it); save();
+  ['addName','addJp','addPrice','addEmoji','addDesc'].forEach(id=>$(id).value='');
+  $('addErr').textContent=''; closeAdd();
+  setTab(tab,true);
+  // 새 항목이 보이도록 필터·검색 초기화
+  if(tab==='conbini'){ state.convStore='all'; state.convCat='all'; }
+  else { state.donkiCat='all'; }
+  state.query=''; $('searchInput').value=''; save();
+  refreshList(); toast('"'+name+'"을(를) 추가했어요');
+  // 추가한 카드로 살짝 스크롤
+  const card=document.querySelector('.card[data-id="'+it.id+'"]');
+  if(card) card.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+/* ═══════════════════════════════════════════════════════════
+   9. 면세·예산 계산기
+   ═══════════════════════════════════════════════════════════ */
+const calcState={amount:11000,basis:'inc',rate:0.1,coupon:false,budget:100000};
+
+function calcValues(){
+  const a=Math.max(0,Number(calcState.amount)||0);
+  const r=calcState.rate;
+  let ex,inc;
+  if(calcState.basis==='ex'){ ex=a; inc=a*(1+r); }
+  else { inc=a; ex=a/(1+r); }
+  const eligible=ex>=5000;
+  let cr=0;
+  if(calcState.coupon){
+    if(inc>=33000) cr=0.07;
+    else if(inc>=11000) cr=0.05;
+  }
+  const disc=ex*cr;
+  const exAfter=ex-disc;
+  const incAfter=exAfter*(1+r);
+  const tax=exAfter*r;
+  const refund=eligible?tax:0;
+  const net=incAfter-refund;
+  return {a,r,ex,inc,eligible,cr,disc,exAfter,incAfter,tax,refund,net};
+}
+
+function resRow(label,value,cls){
+  return '<div class="res-row '+(cls||'')+'"><span>'+label+'</span><b>'+value+'</b></div>';
+}
+function renderCalc(){
+  const v=calcValues();
+  const el=$('calcResult');
+  if(v.a<=0){
+    el.innerHTML='<div class="res-label">금액을 입력하면</div>'+
+      '<div class="res-main" style="font-size:22px">바로 계산돼요</div>'+
+      '<p class="res-note">세전·세후와 세율을 고르고 금액을 넣어 보세요. 장바구니 합계를 한 번에 불러올 수도 있어요.</p>';
+    return;
+  }
+  const pct=Math.round(v.r*100);
+  const couponApplied=calcState.coupon && v.cr>0;
+  const rows=[];
+  rows.push(resRow('세전 상품가',fmtYen(v.ex)));
+  rows.push(resRow('소비세 ('+pct+'%)','+'+fmtYen(v.inc-v.ex)));
+  if(calcState.coupon){
+    if(couponApplied) rows.push(resRow('돈키호테 쿠폰 '+Math.round(v.cr*100)+'%<span class="sub">세전 기준 차감</span>','−'+fmtYen(v.disc),'disc'));
+    else rows.push(resRow('쿠폰 조건 미달','세후 ¥11,000부터 5%'));
+  }
+  rows.push(resRow('매장 결제 예상액'+(couponApplied?' (쿠폰 후)':''),fmtYen(v.incAfter)));
+  rows.push(resRow('예상 환급액<span class="sub">출국 세관 확인 후</span>','+'+fmtYen(v.refund),'good'));
+  rows.push(resRow('정가(세후)로 살 때',fmtYen(v.inc)));
+  rows.push(resRow('절약 효과','−'+fmtYen(Math.max(0,v.inc-v.net)),'good'));
+
+  const verdict=v.eligible
+    ? '<div class="res-verdict ok">✓ 면세(환급) 대상 · 세전 '+fmtYen(v.ex)+'</div>'
+    : '<div class="res-verdict no">세전 '+fmtYen(5000-v.ex)+' 더 담으면 면세 대상</div>';
+  const bar=v.eligible?'':'<div class="bar" aria-hidden="true"><i style="width:'+Math.max(2,Math.min(100,v.ex/5000*100))+'%"></i></div>';
+  let note;
+  if(calcState.coupon){
+    note=couponApplied
+      ? '쿠폰은 면세 결제 1회에 1장, 결제 전에 실시간 바코드 화면으로 보여 줘야 해요. 술·담배·게임기·단품 세전 ¥100,000 이상·일부 브랜드는 빠지고, 다른 할인·majica와는 같이 쓸 수 없어요.'
+      : '쿠폰 조건은 세후 ¥11,000 이상 5%, ¥33,000 이상 7%예요. 주류·담배·게임기·단품 세전 ¥100,000 이상·일부 브랜드는 기준 금액에서도 빠져요.';
+  }else{
+    note='리펀드 방식이라 매장에서 세금 포함 가격으로 먼저 결제하고, 출국 시 세관 확인 후 소비세 상당액을 돌려받아요. 일본에서 먹거나 쓰면 그 영수증은 환급되지 않아요.';
+  }
+  el.innerHTML=
+    '<div class="res-label">최종 예상 부담액</div>'+
+    '<div class="res-main">'+fmtYen(v.net)+'<span class="res-krw">≈ '+fmtWon(yenToWon(v.net))+'</span></div>'+
+    verdict+bar+
+    '<div class="res-rows">'+rows.join('')+'</div>'+
+    '<p class="res-note">'+note+' 세율이 다른 상품(10%·8%)이 섞이면 실제 금액과 조금 달라질 수 있어요.</p>';
+}
+
+function renderBudget(){
+  const b=Math.max(0,Number(calcState.budget)||0);
+  const yInc=b/state.rate;
+  const yEx=yInc/1.1;
+  $('budgetOut').innerHTML='₩'+fmtNum(b)+' → 세후 결제 기준 <b>'+fmtYen(yInc)+'</b>'+
+    '<span class="sub">면세 환급을 받으면 세전 '+fmtYen(yEx)+'어치를 사는 셈이에요 (10% 상품 기준)</span>';
+}
+function syncCalcInputs(){
+  $('calcAmount').value=calcState.amount;
+  Array.prototype.forEach.call(document.querySelectorAll('#calcBasis button'),b=>{ const on=b.dataset.v===calcState.basis; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  Array.prototype.forEach.call(document.querySelectorAll('#calcTaxRate button'),b=>{ const on=Number(b.dataset.v)===calcState.rate; b.classList.toggle('on',on); b.setAttribute('aria-pressed',on); });
+  $('calcCoupon').checked=!!calcState.coupon;
+  $('budgetInput').value=calcState.budget;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   10. 탭 전환 · 바인딩 · 시작
+   ═══════════════════════════════════════════════════════════ */
+function setTab(tab,noScroll){
+  if(tab!=='conbini' && tab!=='donki' && tab!=='calc') tab='conbini';
+  state.tab=tab; save();
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),b=>{
+    const on=b.dataset.tab===tab;
+    b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on));
+  });
+  const listPanel=$('listPanel'), calcPanel=$('calcPanel');
+  if(tab==='calc'){
+    listPanel.hidden=true; calcPanel.hidden=false;
+    if(cartTotal()>0){ calcState.amount=cartTotal(); calcState.basis='ex'; syncCalcInputs(); }
+    renderCalc(); renderBudget();
+  }else{
+    calcPanel.hidden=true; listPanel.hidden=false;
+    refreshList();
+  }
+  if(!noScroll){ /* 탭 바 위치가 유지되도록 별도 스크롤 이동 없음 */ }
+}
+
+function bind(){
+  /* 탭 */
+  Array.prototype.forEach.call(document.querySelectorAll('.tab'),b=>{
+    b.addEventListener('click',()=>setTab(b.dataset.tab));
+  });
+  /* 필터 칩 */
+  $('storeChips').addEventListener('click',e=>{
+    const b=e.target.closest('[data-store]'); if(!b) return;
+    state.convStore=b.dataset.store; save(); renderChips(); renderGrid();
+  });
+  $('catChips').addEventListener('click',e=>{
+    const b=e.target.closest('.chip'); if(!b) return;
+    if(b.dataset.ccat!==undefined) state.convCat=b.dataset.ccat;
+    else if(b.dataset.dcat!==undefined) state.donkiCat=b.dataset.dcat;
+    save(); renderChips(); renderGrid();
+  });
+  /* 검색·정렬 */
+  $('searchInput').addEventListener('input',function(){
+    state.query=this.value; renderGrid();
+  });
+  $('sortSelect').addEventListener('change',function(){
+    state.sort=this.value; save(); renderGrid();
+  });
+  /* 카드 클릭 (이벤트 위임) */
+  $('convGrid').addEventListener('click',onGridClick);
+  $('donkiGrid').addEventListener('click',onGridClick);
+  /* 직접 추가 */
+  $('openAddBtn').addEventListener('click',openAdd);
+  $('closeAddBtn').addEventListener('click',closeAdd);
+  $('cancelAddBtn').addEventListener('click',closeAdd);
+  $('addTab').addEventListener('change',fillAddCats);
+  $('saveAddBtn').addEventListener('click',saveAdd);
+  $('addOverlay').addEventListener('click',e=>{ if(e.target===$('addOverlay')) closeAdd(); });
+  $('addName').addEventListener('keydown',e=>{ if(e.key==='Enter') saveAdd(); });
+  /* 장바구니 시트 */
+  $('openSheetBtn').addEventListener('click',openSheet);
+  $('closeSheetBtn').addEventListener('click',closeSheet);
+  $('sheetOverlay').addEventListener('click',e=>{ if(e.target===$('sheetOverlay')) closeSheet(); });
+  $('cartList').addEventListener('click',onSheetListClick);
+  $('copyCartBtn').addEventListener('click',copyCart);
+  $('goCalcBtn').addEventListener('click',()=>{ closeSheet(); setTab('calc'); });
+  $('clearCartBtn').addEventListener('click',()=>{
+    if(!cartIds().length){ toast('이미 비어 있어요'); return; }
+    if(confirm('장바구니를 모두 비울까요?')){
+      state.cart={}; save(); renderSheet(); if(state.tab!=='calc') renderGrid(); renderCartBar(); renderStats();
+      toast('장바구니를 비웠어요');
+    }
+  });
+  /* 환율 */
+  $('rateEditBtn').addEventListener('click',()=>toggleRateEdit());
+  $('rateSave').addEventListener('click',applyManualRate);
+  $('rateAuto').addEventListener('click',resetAutoRate);
+  $('rateInput').addEventListener('keydown',e=>{ if(e.key==='Enter') applyManualRate(); });
+  /* 계산기 */
+  $('calcAmount').addEventListener('input',function(){
+    calcState.amount=Math.max(0,Number(this.value)||0); renderCalc();
+  });
+  $('calcBasis').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    calcState.basis=b.dataset.v; syncCalcInputs(); renderCalc();
+  });
+  $('calcTaxRate').addEventListener('click',e=>{
+    const b=e.target.closest('button'); if(!b) return;
+    calcState.rate=Number(b.dataset.v); syncCalcInputs(); renderCalc();
+  });
+  $('calcCoupon').addEventListener('change',function(){ calcState.coupon=this.checked; renderCalc(); });
+  $('calcFillCart').addEventListener('click',()=>{
+    const total=cartTotal();
+    if(total<=0){ toast('장바구니가 비어 있어요'); return; }
+    calcState.amount=total; calcState.basis='ex'; syncCalcInputs(); renderCalc(); toast('장바구니 합계 '+fmtYen(total)+'을 불러왔어요');
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-quick]'),b=>{
+    b.addEventListener('click',()=>{
+      calcState.amount=Number(b.dataset.quick); calcState.basis='inc';
+      syncCalcInputs(); renderCalc();
+    });
+  });
+  $('budgetInput').addEventListener('input',function(){
+    calcState.budget=Math.max(0,Number(this.value)||0); renderBudget();
+  });
+  Array.prototype.forEach.call(document.querySelectorAll('[data-budget]'),b=>{
+    b.addEventListener('click',()=>{
+      calcState.budget=Number(b.dataset.budget); $('budgetInput').value=calcState.budget; renderBudget();
+    });
+  });
+  /* ESC로 닫기 */
+  document.addEventListener('keydown',e=>{
+    if(e.key!=='Escape') return;
+    if(!$('addOverlay').hidden) closeAdd();
+    else if(!$('sheetOverlay').hidden) closeSheet();
+    else if(!$('rateEdit').hidden) toggleRateEdit(false);
+  });
+  /* 다른 탭에서 돌아왔을 때 장바구니 유지 확인용 */
+  window.addEventListener('storage',e=>{
+    if(e.key!==LS_KEY) return;
+    try{
+      const p=JSON.parse(e.newValue||'{}');
+      Object.keys(defaultState()).forEach(k=>{ if(p[k]!==undefined) state[k]=p[k]; });
+      refreshList(); renderRate(); renderCalc(); renderBudget();
+    }catch(err){}
+  });
+}
+
+function init(){
+  state.query='';
+  bind();
+  $('sortSelect').value=state.sort;
+  $('searchInput').value=state.query;
+  syncCalcInputs();
+  renderStats();
+  renderRate();
+  renderAll();
+  renderBudget();
+  maybeFetchRate();
+}
+function renderAll(){
+  if(state.tab==='calc'){
+    $('listPanel').hidden=true; $('calcPanel').hidden=false;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'),b=>{ const on=b.dataset.tab==='calc'; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
+    renderCalc();
+  }else{
+    $('calcPanel').hidden=true; $('listPanel').hidden=false;
+    Array.prototype.forEach.call(document.querySelectorAll('.tab'),b=>{ const on=b.dataset.tab===state.tab; b.classList.toggle('on',on); b.setAttribute('aria-selected',String(on)); });
+    refreshList();
+  }
+  renderCartBar();
+}
+
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',init);
+else init();
+
+/* 테스트용 참고: 콘솔에서 window.__miroList 로 상태를 확인할 수 있어요 */
+window.__miroList={getState:()=>state,items:()=>allItems()};
+})();
+</script>
+</body>
+</html>
