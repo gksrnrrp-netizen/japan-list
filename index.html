@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MIRO TRAVEL · 일본 쇼핑 체크리스트 (편의점 스테디·돈키호테·면세 계산기)</title>
-<meta name="description" content="일본 편의점 스테디 46종과 돈키호테·드럭스토어 스테디 50종, 장바구니와 2026년 11월 리펀드 방식 면세 계산기까지 한 페이지에. MIRO TRAVEL 일본 쇼핑 체크리스트.">
+<meta name="description" content="일본 편의점 스테디 46종과 돈키호테·드럭스토어 스테디 55종 총 101종, 장바구니와 2026년 11월 리펀드 방식 면세 계산기까지 한 페이지에. MIRO TRAVEL 일본 쇼핑 체크리스트.">
 <meta name="theme-color" content="#2EA8E6">
 <meta property="og:title" content="MIRO TRAVEL · 일본 쇼핑 체크리스트">
 <meta property="og:description" content="편의점 스테디 · 돈키호테·드럭스토어 · 면세 계산기">
@@ -370,9 +370,10 @@ footer{margin-top:22px;background:linear-gradient(180deg,#E8F6FF 0%,#FDFBF2 100%
           <input type="search" id="searchInput" placeholder="상품명·일본어·특징 검색" autocomplete="off" aria-label="상품 검색">
         </label>
         <select class="sort-sel" id="sortSelect" aria-label="정렬">
-          <option value="name">가나다순</option>
-          <option value="price">가격 낮은순</option>
+          <option value="photo">실사 먼저</option>
           <option value="store" id="sortStoreOpt">매장순</option>
+          <option value="price">가격 낮은순</option>
+          <option value="name">가나다순</option>
         </select>
         <button type="button" class="add-item-btn" id="openAddBtn">＋ 직접 추가</button>
       </div>
@@ -664,7 +665,7 @@ const ITEMS=[
   {id:'c-isdg-mala',tab:'conbini',store:'common',cat:'meal',name:'iSDG 중화방 마라탕 (얼얼한 맛)',jp:'iSDG 麻辣湯 ピリッ辛味',emoji:'🍜',price:268,img:'photos/isdg-mala-red.jpg',desc:'글루텐프리 고구마당면에 스프 3종 구성. 요즘 일본 편의점·릴스에서 화제인 마라탕 컵라면이에요.'},
   {id:'c-isdg-mala-tomato',tab:'conbini',store:'common',cat:'meal',name:'iSDG 중화방 마라탕 (노란 토마토맛)',jp:'iSDG 麻辣湯 黄色のトマト味',emoji:'🍜',price:268,img:'photos/isdg-mala-tomato.jpg',desc:'마라탕에 부드러운 노란 토마토 국물을 더한 버전. 맵기 부담을 줄여 먹기 좋아요.'},
 
-  /* ── 🐧 돈키·드럭 / 의약품·파스 (16) ── */
+  /* ── 🐧 돈키·드럭 / 의약품·파스 (20) ── */
   {id:'d-otaizan',tab:'donki',cat:'med',name:'오타이산 가루',jp:'太田胃散',emoji:'🌿',price:900,desc:'위가 더부룩하거나 속이 답답할 때. 가루형과 알약형이 있어요.'},
   {id:'d-cabagin',tab:'donki',cat:'med',name:'카베진 코와 알파',jp:'キャベジンコーワα',emoji:'💊',price:1100,desc:'양배추 유래 성분의 위장약. 100정·300정 등 용량이 다양해요.'},
   {id:'d-eve',tab:'donki',cat:'med',name:'이브 퀵 두통약',jp:'イブクイック頭痛薬',emoji:'💊',price:1100,ban:true,desc:'한국 반입금지(알릴이소프로필아세틸우레아 함유). 세관 유치·폐기 대상이라 귀국 시 가져오지 마세요.'},
@@ -681,6 +682,10 @@ const ITEMS=[
   {id:'d-pair-acne',tab:'donki',cat:'med',name:'페어 아크네 크림 W',jp:'ペアアクネクリームW',emoji:'🧴',price:799,img:'photos/pair-acne-w.jpg',desc:'14g 매장가 참고. 붉게 올라온 트러블에 국소적으로 바르는 여드름 연고예요.'},
   {id:'d-loxonin-tape',tab:'donki',cat:'med',name:'록소닌 EX 테이프 21매',jp:'ロキソニンEXテープ 21枚',emoji:'🩹',price:2680,img:'photos/loxonin-ex-tape.jpg',desc:'강한 밀착력과 록소프로펜 성분으로 유명한 소염진통 파스. 대용량 21매입이에요.'},
   {id:'d-loxonin-lotion',tab:'donki',cat:'med',name:'록소닌 EX 로션 50g',jp:'ロキソニンEXローション 50g',emoji:'🧴',price:2180,img:'photos/loxonin-ex-lotion.jpg',desc:'손에 묻히지 않고 목·어깨에 바로 바르는 쿨 타입 소염진통 로션.'},
+  {id:'d-loxonin-s-tape',tab:'donki',cat:'med',name:'로키소닌 S 테이프 7매',jp:'ロキソニンSテープ 7枚',emoji:'🩹',price:1080,img:'photos/loxonin-s-tape.jpg',desc:'EX보다 순하고 가벼운 기본 7매입 소염진통 파스. 매장 표시가(세전) 기준이에요.'},
+  {id:'d-feitas-warm',tab:'donki',cat:'med',name:'페이타스 5.0 온감 10매',jp:'フェイタス5.0 温感 10枚',emoji:'🩹',price:971,img:'photos/feitas-warm.jpg',desc:'따뜻하게 풀리는 펠비낙 성분 온감 파스. 매장 표시가(세전) 기준이에요.'},
+  {id:'d-sakamucare',tab:'donki',cat:'med',name:'사카무케아 액상 반창고',jp:'サカムケア 10g',emoji:'🩹',price:850,img:'photos/sakamucare.jpg',desc:'거스러미·잔상처에 붓으로 발라 막을 만드는 액상 반창고. 물 묻어도 잘 안 따가워요. (약 ¥850 내외 참고)'},
+  {id:'d-chondroitin',tab:'donki',cat:'med',name:'콘드로이친 ZS정 270정',jp:'コンドロイチンZS錠 270錠',emoji:'💊',price:7980,img:'photos/chondroitin-zs.jpg',desc:'부모님 선물용으로 많이 찾는 관절·허리 통증 영양제. 대용량 270정 매장가(세전) 기준이에요.'},
 
   /* ── 🐧 돈키·드럭 / 뷰티·스킨케어 (12) ── */
   {id:'d-biore-uv',tab:'donki',cat:'beauty',name:'비오레 UV 아쿠아리치 워터리 에센스',jp:'ビオレUV アクアリッチ ウォータリーエッセンス',emoji:'🧴',price:800,desc:'백탁 없이 맑게 발리는 선크림. 몇 년째 재구매하는 스테디.'},
@@ -710,7 +715,7 @@ const ITEMS=[
   {id:'d-kakubin',tab:'donki',cat:'food',name:'산토리 가쿠빈 위스키',jp:'サントリー 角瓶 700ml',emoji:'🥃',price:2300,desc:'하이볼의 기본. 주류라 쿠폰 할인에서는 빠져요.',couponEx:true},
   {id:'d-dassai',tab:'donki',cat:'food',name:'다사이 준마이 다이긴죠 45',jp:'獺祭 純米大吟醸45 720ml',emoji:'🍶',price:1800,desc:'일본주 선물 스테디. 주류라 쿠폰 할인에서는 빠져요.',couponEx:true},
 
-  /* ── 🐧 돈키·드럭 / 생활·기념품 (10) ── */
+  /* ── 🐧 돈키·드럭 / 생활·기념품 (11) ── */
   {id:'d-megurizumu',tab:'donki',cat:'life',name:'메구리즘 증기 온열 아이마스크',jp:'めぐりズム 蒸気でホットアイマスク',emoji:'♨️',price:1200,desc:'약 40℃ 증기가 눈가를 데워요. 14매입 선물용으로도 좋아요.'},
   {id:'d-bath',tab:'donki',cat:'life',name:'바스크린 입욕제 (きき湯)',jp:'バスクリン きき湯',emoji:'🛁',price:600,desc:'일본식 목욕 분위기를 내는 입욕제. 가볍고 선물하기 좋아요.'},
   {id:'d-umbrella',tab:'donki',cat:'life',name:'접이식 우산',jp:'折りたたみ傘',emoji:'☂️',price:700,desc:'갑자기 비 올 때. 1,000엔 이하 가벼운 모델이 많아요.'},
@@ -720,7 +725,8 @@ const ITEMS=[
   {id:'d-ecobag',tab:'donki',cat:'life',name:'접이식 에코백',jp:'折りたたみエコバッグ',emoji:'👜',price:500,desc:'장바구니 대용 대형백. 기념품 가방으로도 좋아요.'},
   {id:'d-manekineko',tab:'donki',cat:'life',name:'미니 마네키네코',jp:'招き猫ミニ置物',emoji:'🐱',price:800,desc:'일본 기념품 스테디. 집들이·사업 선물로 인기예요.'},
   {id:'d-cleandental',tab:'donki',cat:'life',name:'클린덴탈 토탈케어 치약',jp:'クリーンデンタル トータルケア',emoji:'🪥',price:1990,img:'photos/cleandental-total.jpg',desc:'잇몸·치주질환 예방으로 돈키호테에서 많이 찾는 빨간색 토탈케어 치약. (세후 ¥2,189 매장가 참고)'},
-  {id:'d-cabepy-max',tab:'donki',cat:'life',name:'카베피 MAX 양배추 필러',jp:'キャベピィMAX',emoji:'🥬',price:1399,img:'photos/cabepy-max.jpg',desc:'돈키호테 한정 2중 칼날 채칼. 돈가스집처럼 양배추를 곱게 채 썰 때 인기예요.'}
+  {id:'d-cabepy-max',tab:'donki',cat:'life',name:'카베피 MAX 양배추 필러',jp:'キャベピィMAX',emoji:'🥬',price:1399,img:'photos/cabepy-max.jpg',desc:'돈키호테 한정 2중 칼날 채칼. 돈가스집처럼 양배추를 곱게 채 썰 때 인기예요.'},
+  {id:'d-shimitori',tab:'donki',cat:'life',name:'톱 시미토리 레스큐 얼룩제거제',jp:'トップ シミとりレスキュー',emoji:'✨',price:538,img:'photos/shimitori-rescue.jpg',desc:'흡수 시트 5매 포함 휴대용 얼룩제거제. 커피·소스 튈 때 유용해 여행 필수템이에요. (매장 세전 기준)'}
 ];
 
 /* ═══════════════════════════════════════════════════════════
@@ -732,20 +738,25 @@ const RATE_API='https://open.er-api.com/v6/latest/JPY';
 const RATE_TIMEOUT=7000;
 
 function defaultState(){
-  return {tab:'conbini',convStore:'all',convCat:'all',donkiCat:'all',sort:'store',
+  return {tab:'conbini',convStore:'all',convCat:'all',donkiCat:'all',sort:'photo',sortV:2,
     checked:{},cart:{},custom:[],rate:DEFAULT_RATE,rateMode:'auto',rateDate:'',rateSource:''};
 }
 let state=defaultState();
 let rateFetchFailed=false;
+let hadSaved=false, savedSortV=null;
 try{
   const raw=localStorage.getItem(LS_KEY);
   if(raw){
     const p=JSON.parse(raw);
     if(p && typeof p==='object'){
+      hadSaved=true; savedSortV=p.sortV;
       Object.keys(defaultState()).forEach(k=>{ if(p[k]!==undefined) state[k]=p[k]; });
     }
   }
 }catch(e){ /* 저장된 값이 깨졌으면 기본값으로 시작 */ }
+/* 기본 정렬 '실사 먼저'(photo)로의 1회성 마이그레이션: 체크·장바구니는 그대로 두고 정렬만 바꾼다 */
+if(hadSaved && savedSortV!==2){ state.sort='photo'; state.sortV=2; save(); }
+if(['photo','store','price','name'].indexOf(state.sort)<0) state.sort='photo';
 if(!state.checked||typeof state.checked!=='object') state.checked={};
 if(!state.cart||typeof state.cart!=='object') state.cart={};
 if(!Array.isArray(state.custom)) state.custom=[];
@@ -882,13 +893,15 @@ function currentFiltered(){
   const q=(state.query||'').trim().toLowerCase();
   if(q) list=list.filter(i=>(i.name+' '+i.jp+' '+(i.desc||'')).toLowerCase().indexOf(q)>=0);
   const order=isConv?CONV_ORDER:DONKI_ORDER;
+  const byStore=(a,b)=>((isConv?order.indexOf(a.store):order.indexOf(a.cat))-(isConv?order.indexOf(b.store):order.indexOf(b.cat)))||a.name.localeCompare(b.name,'ko');
+  const hasPhoto=it=>!!(it.img && String(it.img).trim());
   list.sort((a,b)=>{
     if(state.sort==='price') return (a.price-b.price)||a.name.localeCompare(b.name,'ko');
-    if(state.sort==='store'){
-      const ka=isConv?order.indexOf(a.store):order.indexOf(a.cat);
-      const kb=isConv?order.indexOf(b.store):order.indexOf(b.cat);
-      return (ka-kb)||a.name.localeCompare(b.name,'ko');
+    if(state.sort==='photo'){
+      const pa=hasPhoto(a)?0:1, pb=hasPhoto(b)?0:1;
+      return (pa-pb)||byStore(a,b);
     }
+    if(state.sort==='store') return byStore(a,b);
     return a.name.localeCompare(b.name,'ko');
   });
   return list;
@@ -1395,6 +1408,8 @@ function bind(){
     try{
       const p=JSON.parse(e.newValue||'{}');
       Object.keys(defaultState()).forEach(k=>{ if(p[k]!==undefined) state[k]=p[k]; });
+      if(p.sortV!==2){ state.sort='photo'; state.sortV=2; }
+      $('sortSelect').value=state.sort;
       refreshList(); renderRate(); renderCalc(); renderBudget();
     }catch(err){}
   });
