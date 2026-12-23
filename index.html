@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>MIRO TRAVEL · 일본 쇼핑 체크리스트 (편의점 스테디·돈키호테·면세 계산기)</title>
-<meta name="description" content="일본 편의점 스테디 44종과 돈키호테·드럭스토어 스테디 44종, 장바구니와 2026년 11월 리펀드 방식 면세 계산기까지 한 페이지에. MIRO TRAVEL 일본 쇼핑 체크리스트.">
+<meta name="description" content="일본 편의점 스테디 46종과 돈키호테·드럭스토어 스테디 50종, 장바구니와 2026년 11월 리펀드 방식 면세 계산기까지 한 페이지에. MIRO TRAVEL 일본 쇼핑 체크리스트.">
 <meta name="theme-color" content="#2EA8E6">
 <meta property="og:title" content="MIRO TRAVEL · 일본 쇼핑 체크리스트">
 <meta property="og:description" content="편의점 스테디 · 돈키호테·드럭스토어 · 면세 계산기">
@@ -644,7 +644,7 @@ const ITEMS=[
   {id:'f-salmon-onigiri',tab:'conbini',store:'familymart',cat:'meal',name:'연어 배살 오니기리',jp:'鮭はらみおむすび',emoji:'🍙',price:276,desc:'연어 배살이 넉넉히 들어간 조금 특별한 주먹밥.'},
   {id:'f-egg-sand',tab:'conbini',store:'familymart',cat:'meal',name:'계란 샌드위치',jp:'たまごサンド',emoji:'🥚',price:230,desc:'마요 풍미가 조금 더 진한 패미마 계란 샌드위치.'},
 
-  /* ── 🏪 공통 (16) ── */
+  /* ── 🏪 공통 (18) ── */
   {id:'c-yukimi',tab:'conbini',store:'common',cat:'ice',name:'유키미다이후쿠',jp:'雪見だいふく',emoji:'🍡',price:185,desc:'말랑한 찹쌀 피 안에 바닐라 아이스크림 2개입.'},
   {id:'c-garigari',tab:'conbini',store:'common',cat:'ice',name:'가리가리군 소다',jp:'ガリガリ君 ソーダ',emoji:'🧊',price:80,desc:'일본 국민 아이스바. 80엔대 가성비예요.'},
   {id:'c-hagendazs',tab:'conbini',store:'common',cat:'ice',name:'하겐다즈 미니컵 그린티',jp:'ハーゲンダッツ ミニカップ グリーンティー',emoji:'🍨',price:344,desc:'진한 녹차맛 프리미엄 아이스. 선물용으로도 좋아요.'},
@@ -661,8 +661,10 @@ const ITEMS=[
   {id:'c-gift-kitkat',tab:'conbini',store:'common',cat:'gift',name:'킷캣 오토나노 아마사 호지차',jp:'キットカット オトナの甘さ ほうじ茶',emoji:'🎁',price:280,desc:'호지차 향이 진한 일본 한정 킷캣. 지인 선물용으로 좋아요.'},
   {id:'c-gift-ryukaku',tab:'conbini',store:'common',cat:'gift',name:'류카쿠산 노도스킷쿠리 아메',jp:'龍角散ののどすっきり飴',emoji:'🎁',price:210,desc:'목이 칼칼할 때 한 알씩. 일본에서 사 오기 좋은 목캔디.'},
   {id:'c-gift-ochazuke',tab:'conbini',store:'common',cat:'gift',name:'오차즈케 노리 6식',jp:'永谷園 お茶漬け海苔 6食',emoji:'🎁',price:280,desc:'뜨거운 밥에 부어 먹는 간편 오차즈케. 가벼운 식료품 선물.'},
+  {id:'c-isdg-mala',tab:'conbini',store:'common',cat:'meal',name:'iSDG 중화방 마라탕 (얼얼한 맛)',jp:'iSDG 麻辣湯 ピリッ辛味',emoji:'🍜',price:268,img:'photos/isdg-mala-red.jpg',desc:'글루텐프리 고구마당면에 스프 3종 구성. 요즘 일본 편의점·릴스에서 화제인 마라탕 컵라면이에요.'},
+  {id:'c-isdg-mala-tomato',tab:'conbini',store:'common',cat:'meal',name:'iSDG 중화방 마라탕 (노란 토마토맛)',jp:'iSDG 麻辣湯 黄色のトマト味',emoji:'🍜',price:268,img:'photos/isdg-mala-tomato.jpg',desc:'마라탕에 부드러운 노란 토마토 국물을 더한 버전. 맵기 부담을 줄여 먹기 좋아요.'},
 
-  /* ── 🐧 돈키·드럭 / 의약품·파스 (12) ── */
+  /* ── 🐧 돈키·드럭 / 의약품·파스 (16) ── */
   {id:'d-otaizan',tab:'donki',cat:'med',name:'오타이산 가루',jp:'太田胃散',emoji:'🌿',price:900,desc:'위가 더부룩하거나 속이 답답할 때. 가루형과 알약형이 있어요.'},
   {id:'d-cabagin',tab:'donki',cat:'med',name:'카베진 코와 알파',jp:'キャベジンコーワα',emoji:'💊',price:1100,desc:'양배추 유래 성분의 위장약. 100정·300정 등 용량이 다양해요.'},
   {id:'d-eve',tab:'donki',cat:'med',name:'이브 퀵 두통약',jp:'イブクイック頭痛薬',emoji:'💊',price:1100,ban:true,desc:'한국 반입금지(알릴이소프로필아세틸우레아 함유). 세관 유치·폐기 대상이라 귀국 시 가져오지 마세요.'},
@@ -670,11 +672,15 @@ const ITEMS=[
   {id:'d-rohto',tab:'donki',cat:'med',name:'로토 리세',jp:'ロートリセ',emoji:'👁️',price:500,desc:'일본 국민 안약. 렌즈 착용용(コンタクト)은 따로 있어요.'},
   {id:'d-vrohto',tab:'donki',cat:'med',name:'V로토 프리미엄',jp:'Vロートプレミアム',emoji:'👁️',price:1500,desc:'강한 청량감으로 유명한 안약. 처음엔 자극이 세게 느껴질 수 있어요.'},
   {id:'d-roihi',tab:'donki',cat:'med',name:'로이히츠보코 동전파스',jp:'ロイヒつぼ膏',emoji:'🩹',price:550,desc:'둥근 파스 156매입. 많이 걸은 날 어깨·다리에 붙이기 좋아요.'},
-  {id:'d-salompas',tab:'donki',cat:'med',name:'샤론파스 Ae',jp:'サロンパスAe',emoji:'🩹',price:1400,desc:'사각형 밀착 파스. 대용량 구성이 가성비 좋아요.'},
+  {id:'d-salompas',tab:'donki',cat:'med',name:'샤론파스 Ae',jp:'サロンパスAe',emoji:'🩹',price:1360,img:'photos/salompas-ae.jpg',desc:'사각형 밀착 파스. 140매입 대용량 구성이 가성비 좋아요. 매장 표시가(세전) 기준이에요.'},
   {id:'d-muhi',tab:'donki',cat:'med',name:'무히 알파 EX',jp:'ムヒアルファEX',emoji:'🦟',price:800,desc:'모기 물림·가려움 연고. 여름 여행 필수템이에요.'},
   {id:'d-ryukaku',tab:'donki',cat:'med',name:'류카쿠산 다이렉트',jp:'龍角散ダイレクト',emoji:'🍬',price:700,desc:'물 없이 먹는 목 분말. 목이 칼칼할 때 좋아요.'},
   {id:'d-nodonuru',tab:'donki',cat:'med',name:'노도누루 스프레이',jp:'のどぬ～るスプレー',emoji:'🗣️',price:900,desc:'목 안쪽에 직접 뿌리는 스프레이. 목 건조감에 좋아요.'},
   {id:'d-kyufutsu',tab:'donki',cat:'med',name:'휴족시간',jp:'休足時間',emoji:'🦶',price:550,desc:'종아리·발바닥에 붙이는 쿨링 시트 18매. 저녁에 붙이고 재워요.'},
+  {id:'d-biofermin',tab:'donki',cat:'med',name:'신 비오페르민 S 플러스정',jp:'新ビオフェルミンSプラス錠',emoji:'💊',price:1078,img:'photos/biofermin-s-plus.jpg',desc:'130정 매장가 참고. 장내 유산균을 보충하는 일본 국민 정장제예요.'},
+  {id:'d-pair-acne',tab:'donki',cat:'med',name:'페어 아크네 크림 W',jp:'ペアアクネクリームW',emoji:'🧴',price:799,img:'photos/pair-acne-w.jpg',desc:'14g 매장가 참고. 붉게 올라온 트러블에 국소적으로 바르는 여드름 연고예요.'},
+  {id:'d-loxonin-tape',tab:'donki',cat:'med',name:'록소닌 EX 테이프 21매',jp:'ロキソニンEXテープ 21枚',emoji:'🩹',price:2680,img:'photos/loxonin-ex-tape.jpg',desc:'강한 밀착력과 록소프로펜 성분으로 유명한 소염진통 파스. 대용량 21매입이에요.'},
+  {id:'d-loxonin-lotion',tab:'donki',cat:'med',name:'록소닌 EX 로션 50g',jp:'ロキソニンEXローション 50g',emoji:'🧴',price:2180,img:'photos/loxonin-ex-lotion.jpg',desc:'손에 묻히지 않고 목·어깨에 바로 바르는 쿨 타입 소염진통 로션.'},
 
   /* ── 🐧 돈키·드럭 / 뷰티·스킨케어 (12) ── */
   {id:'d-biore-uv',tab:'donki',cat:'beauty',name:'비오레 UV 아쿠아리치 워터리 에센스',jp:'ビオレUV アクアリッチ ウォータリーエッセンス',emoji:'🧴',price:800,desc:'백탁 없이 맑게 발리는 선크림. 몇 년째 재구매하는 스테디.'},
@@ -687,7 +693,7 @@ const ITEMS=[
   {id:'d-lippond',tab:'donki',cat:'beauty',name:'멘소래담 립퐁듀',jp:'メンソレータム リップフォンデュ',emoji:'💄',price:620,desc:'녹아드는 텍스처의 보습 립. 돈키 인기 립 제품이에요.'},
   {id:'d-darmalaser',tab:'donki',cat:'beauty',name:'더마레이저 슈퍼 VC100 마스크',jp:'クオリティファースト ダーマレーザー スーパーVC100マスク',emoji:'🎭',price:750,desc:'레몬 1개분 비타민C를 넣은 10매입 마스크. 가성비가 좋아요.'},
   {id:'d-fino',tab:'donki',cat:'beauty',name:'피노 프리미엄 터치 헤어마스크',jp:'フィーノ プレミアムタッチ 濃厚美容液ヘアマスク',emoji:'💇',price:1200,desc:'뻣뻣한 머릿결을 부드럽게. 돈키 화장품 상 종합 1위예요.'},
-  {id:'d-club-powder',tab:'donki',cat:'beauty',name:'클럽 슷핀 파우더',jp:'クラブ すっぴんパウダー',emoji:'✨',price:1700,desc:'자기 전·세안 후에 덧발라 뽀송하게. 24시간용 파우더.'},
+  {id:'d-club-powder',tab:'donki',cat:'beauty',name:'클럽 슷핀 파우더',jp:'クラブ すっぴんパウダー',emoji:'✨',price:1800,img:'photos/club-suppin-powder.jpg',desc:'자기 전·세안 후에 덧발라 뽀송하게. 24시간용 파우더. 매장 표시가(26g·세전) 기준이에요.'},
   {id:'d-anessa',tab:'donki',cat:'beauty',name:'아네사 퍼펙트UV 스킨케어 밀크',jp:'アネッサ パーフェクトUV スキンケアミルク',emoji:'☀️',price:2500,desc:'강한 자외선 차단력. 바다·야외 일정이 있을 때 좋아요.'},
 
   /* ── 🐧 돈키·드럭 / 간식·식료품 (12) ── */
@@ -704,7 +710,7 @@ const ITEMS=[
   {id:'d-kakubin',tab:'donki',cat:'food',name:'산토리 가쿠빈 위스키',jp:'サントリー 角瓶 700ml',emoji:'🥃',price:2300,desc:'하이볼의 기본. 주류라 쿠폰 할인에서는 빠져요.',couponEx:true},
   {id:'d-dassai',tab:'donki',cat:'food',name:'다사이 준마이 다이긴죠 45',jp:'獺祭 純米大吟醸45 720ml',emoji:'🍶',price:1800,desc:'일본주 선물 스테디. 주류라 쿠폰 할인에서는 빠져요.',couponEx:true},
 
-  /* ── 🐧 돈키·드럭 / 생활·기념품 (8) ── */
+  /* ── 🐧 돈키·드럭 / 생활·기념품 (10) ── */
   {id:'d-megurizumu',tab:'donki',cat:'life',name:'메구리즘 증기 온열 아이마스크',jp:'めぐりズム 蒸気でホットアイマスク',emoji:'♨️',price:1200,desc:'약 40℃ 증기가 눈가를 데워요. 14매입 선물용으로도 좋아요.'},
   {id:'d-bath',tab:'donki',cat:'life',name:'바스크린 입욕제 (きき湯)',jp:'バスクリン きき湯',emoji:'🛁',price:600,desc:'일본식 목욕 분위기를 내는 입욕제. 가볍고 선물하기 좋아요.'},
   {id:'d-umbrella',tab:'donki',cat:'life',name:'접이식 우산',jp:'折りたたみ傘',emoji:'☂️',price:700,desc:'갑자기 비 올 때. 1,000엔 이하 가벼운 모델이 많아요.'},
@@ -712,7 +718,9 @@ const ITEMS=[
   {id:'d-compression',tab:'donki',cat:'life',name:'의류 압축팩',jp:'衣類圧縮袋',emoji:'🗜️',price:500,desc:'옷·수건 부피를 줄여 캐리어 정리할 때 좋아요.'},
   {id:'d-mask',tab:'donki',cat:'life',name:'일회용 마스크 30매',jp:'不織布マスク 30枚',emoji:'😷',price:500,desc:'일본 드럭스토어 스테디. 사이즈를 확인하고 사세요.'},
   {id:'d-ecobag',tab:'donki',cat:'life',name:'접이식 에코백',jp:'折りたたみエコバッグ',emoji:'👜',price:500,desc:'장바구니 대용 대형백. 기념품 가방으로도 좋아요.'},
-  {id:'d-manekineko',tab:'donki',cat:'life',name:'미니 마네키네코',jp:'招き猫ミニ置物',emoji:'🐱',price:800,desc:'일본 기념품 스테디. 집들이·사업 선물로 인기예요.'}
+  {id:'d-manekineko',tab:'donki',cat:'life',name:'미니 마네키네코',jp:'招き猫ミニ置物',emoji:'🐱',price:800,desc:'일본 기념품 스테디. 집들이·사업 선물로 인기예요.'},
+  {id:'d-cleandental',tab:'donki',cat:'life',name:'클린덴탈 토탈케어 치약',jp:'クリーンデンタル トータルケア',emoji:'🪥',price:1990,img:'photos/cleandental-total.jpg',desc:'잇몸·치주질환 예방으로 돈키호테에서 많이 찾는 빨간색 토탈케어 치약. (세후 ¥2,189 매장가 참고)'},
+  {id:'d-cabepy-max',tab:'donki',cat:'life',name:'카베피 MAX 양배추 필러',jp:'キャベピィMAX',emoji:'🥬',price:1399,img:'photos/cabepy-max.jpg',desc:'돈키호테 한정 2중 칼날 채칼. 돈가스집처럼 양배추를 곱게 채 썰 때 인기예요.'}
 ];
 
 /* ═══════════════════════════════════════════════════════════
